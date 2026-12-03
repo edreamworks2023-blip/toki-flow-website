@@ -5,9 +5,19 @@ const loginError = document.querySelector("#login-error");
 const settingsLayer = document.querySelector("#settings-layer");
 const passwordForm = document.querySelector("#password-form");
 const passwordError = document.querySelector("#password-error");
+const resetLayer = document.querySelector("#reset-layer");
+const resetError = document.querySelector("#reset-error");
 const toast = document.querySelector("#toast");
 let selectedDays = 7;
 let toastTimer = null;
+let resetMetric = "";
+
+const metricLabels = {
+  views: "页面浏览",
+  visitors: "独立访客",
+  downloads: "官网下载点击",
+  github: "GitHub 下载请求",
+};
 
 const formatNumber = (value) =>
   new Intl.NumberFormat("zh-CN").format(Math.max(0, Number(value) || 0));
@@ -50,6 +60,27 @@ const openSettings = () => {
 const closeSettings = () => {
   settingsLayer.hidden = true;
   document.body.classList.remove("sheet-open");
+};
+
+const openReset = (metric) => {
+  resetMetric = metric;
+  resetError.textContent = "";
+  document.querySelector("#reset-title").textContent = metric === "github"
+    ? "重置 GitHub 下载请求？"
+    : `重置${metricLabels[metric]}？`;
+  document.querySelector("#reset-description").textContent =
+    metric === "github"
+      ? "GitHub 原有下载不会丢失，但卡片会从当前 GitHub 下载总数开始重新累计。"
+      : "原始访问记录会保留，但这张卡片会从当前时间开始重新累计。";
+  resetLayer.hidden = false;
+  document.body.classList.add("sheet-open");
+  document.querySelector("#confirm-reset").focus();
+};
+
+const closeReset = () => {
+  resetLayer.hidden = true;
+  document.body.classList.remove("sheet-open");
+  resetMetric = "";
 };
 
 const renderChart = (days) => {
@@ -206,6 +237,52 @@ document.querySelector("#settings-button").addEventListener("click", openSetting
 document.querySelector("#close-settings").addEventListener("click", closeSettings);
 document.querySelector("#cancel-settings").addEventListener("click", closeSettings);
 document.querySelector("#settings-backdrop").addEventListener("click", closeSettings);
+document.querySelector("#reset-backdrop").addEventListener("click", closeReset);
+document.querySelector("#cancel-reset").addEventListener("click", closeReset);
+
+document.querySelectorAll("[data-reveal-target]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.revealTarget);
+    if (!input) return;
+    const revealing = !input.classList.contains("revealed");
+    input.classList.toggle("revealed", revealing);
+    button.textContent = revealing ? "隐藏" : "显示";
+    button.setAttribute("aria-pressed", String(revealing));
+  });
+});
+
+document.querySelectorAll("[data-reset-metric]").forEach((button) => {
+  button.addEventListener("click", () => {
+    openReset(button.dataset.resetMetric);
+  });
+});
+
+document.querySelector("#confirm-reset").addEventListener("click", async () => {
+  if (!resetMetric) return;
+  const button = document.querySelector("#confirm-reset");
+  resetError.textContent = "";
+  button.disabled = true;
+  button.textContent = "重置中…";
+  try {
+    const response = await fetch("/api/admin/reset", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ metric: resetMetric }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "重置失败");
+    const label = metricLabels[resetMetric];
+    closeReset();
+    await loadStats();
+    showToast(`${label}已重置`);
+  } catch (error) {
+    resetError.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "重置";
+  }
+});
 
 passwordForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -246,7 +323,9 @@ passwordForm.addEventListener("submit", async (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !settingsLayer.hidden) closeSettings();
+  if (event.key !== "Escape") return;
+  if (!resetLayer.hidden) closeReset();
+  else if (!settingsLayer.hidden) closeSettings();
 });
 
 loadStats().catch(() => showLogin());

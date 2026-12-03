@@ -22,56 +22,138 @@ export async function onRequestGet({ request, env }) {
   const startToday = new Date(now);
   startToday.setHours(0, 0, 0, 0);
 
-  const [overallResult, todayResult, periodResult, dailyResult, recentResult] =
-    await Promise.all([
+  let resetRows = [];
+  try {
+    const result = await env.DB.prepare(
+      "SELECT metric, reset_at, baseline FROM admin_metric_resets",
+    ).all();
+    resetRows = result.results || [];
+  } catch {
+    resetRows = [];
+  }
+  const resets = Object.fromEntries(
+    resetRows.map((row) => [row.metric, { resetAt: row.reset_at, baseline: row.baseline }]),
+  );
+  const viewsSince = Number(resets.views?.resetAt) || 0;
+  const visitorsSince = Number(resets.visitors?.resetAt) || 0;
+  const downloadsSince = Number(resets.downloads?.resetAt) || 0;
+  const githubBaseline = Number(resets.github?.baseline) || 0;
+  const viewTodaySince = Math.max(startToday.getTime(), viewsSince);
+  const visitorTodaySince = Math.max(startToday.getTime(), visitorsSince);
+  const downloadTodaySince = Math.max(startToday.getTime(), downloadsSince);
+  const viewPeriodSince = Math.max(since, viewsSince);
+  const visitorPeriodSince = Math.max(since, visitorsSince);
+  const downloadPeriodSince = Math.max(since, downloadsSince);
+
+  const [
+    overallViews,
+    overallVisitors,
+    overallDownloads,
+    todayViews,
+    todayVisitors,
+    todayDownloads,
+    periodViews,
+    periodVisitors,
+    periodDownloads,
+    dailyResult,
+    recentResult,
+  ] = await Promise.all([
       env.DB.prepare(
-        `SELECT
-          SUM(CASE WHEN event_type = 'view' THEN 1 ELSE 0 END) AS views,
-          SUM(CASE WHEN event_type = 'download' THEN 1 ELSE 0 END) AS downloads,
-          COUNT(DISTINCT visitor_hash) AS visitors
-        FROM analytics_events`,
-      ).first(),
-      env.DB.prepare(
-        `SELECT
-          SUM(CASE WHEN event_type = 'view' THEN 1 ELSE 0 END) AS views,
-          SUM(CASE WHEN event_type = 'download' THEN 1 ELSE 0 END) AS downloads,
-          COUNT(DISTINCT visitor_hash) AS visitors
-        FROM analytics_events
-        WHERE created_at >= ?`,
+        `SELECT COUNT(*) AS value
+         FROM analytics_events
+         WHERE event_type = 'view' AND created_at >= ?`,
       )
-        .bind(startToday.getTime())
+        .bind(viewsSince)
         .first(),
       env.DB.prepare(
-        `SELECT
-          SUM(CASE WHEN event_type = 'view' THEN 1 ELSE 0 END) AS views,
-          SUM(CASE WHEN event_type = 'download' THEN 1 ELSE 0 END) AS downloads,
-          COUNT(DISTINCT visitor_hash) AS visitors
-        FROM analytics_events
-        WHERE created_at >= ?`,
+        `SELECT COUNT(DISTINCT visitor_hash) AS value
+         FROM analytics_events
+         WHERE created_at >= ?`,
       )
-        .bind(since)
+        .bind(visitorsSince)
+        .first(),
+      env.DB.prepare(
+        `SELECT COUNT(*) AS value
+         FROM analytics_events
+         WHERE event_type = 'download' AND created_at >= ?`,
+      )
+        .bind(downloadsSince)
+        .first(),
+      env.DB.prepare(
+        `SELECT COUNT(*) AS value FROM analytics_events
+         WHERE event_type = 'view' AND created_at >= ?`,
+      )
+        .bind(viewTodaySince)
+        .first(),
+      env.DB.prepare(
+        `SELECT COUNT(DISTINCT visitor_hash) AS value FROM analytics_events
+         WHERE created_at >= ?`,
+      )
+        .bind(visitorTodaySince)
+        .first(),
+      env.DB.prepare(
+        `SELECT COUNT(*) AS value FROM analytics_events
+         WHERE event_type = 'download' AND created_at >= ?`,
+      )
+        .bind(downloadTodaySince)
+        .first(),
+      env.DB.prepare(
+        `SELECT COUNT(*) AS value FROM analytics_events
+         WHERE event_type = 'view' AND created_at >= ?`,
+      )
+        .bind(viewPeriodSince)
+        .first(),
+      env.DB.prepare(
+        `SELECT COUNT(DISTINCT visitor_hash) AS value FROM analytics_events
+         WHERE created_at >= ?`,
+      )
+        .bind(visitorPeriodSince)
+        .first(),
+      env.DB.prepare(
+        `SELECT COUNT(*) AS value FROM analytics_events
+         WHERE event_type = 'download' AND created_at >= ?`,
+      )
+        .bind(downloadPeriodSince)
         .first(),
       env.DB.prepare(
         `SELECT
           date(created_at / 1000, 'unixepoch', '+8 hours') AS day,
-          SUM(CASE WHEN event_type = 'view' THEN 1 ELSE 0 END) AS views,
-          SUM(CASE WHEN event_type = 'download' THEN 1 ELSE 0 END) AS downloads,
-          COUNT(DISTINCT visitor_hash) AS visitors
-        FROM analytics_events
-        WHERE created_at >= ?
-        GROUP BY day
-        ORDER BY day ASC`,
+          SUM(CASE WHEN event_type = 'view' AND created_at >= ? THEN 1 ELSE 0 END) AS views,
+          SUM(CASE WHEN event_type = 'download' AND created_at >= ? THEN 1 ELSE 0 END) AS downloads,
+          COUNT(DISTINCT CASE WHEN created_at >= ? THEN visitor_hash END) AS visitors
+         FROM analytics_events
+         WHERE created_at >= ?
+         GROUP BY day
+         ORDER BY day ASC`,
       )
-        .bind(since)
+        .bind(viewsSince, downloadsSince, visitorsSince, since)
         .all(),
       env.DB.prepare(
         `SELECT created_at, path, country, referrer
          FROM analytics_events
-         WHERE event_type = 'download'
+         WHERE event_type = 'download' AND created_at >= ?
          ORDER BY created_at DESC
          LIMIT 12`,
-      ).all(),
+      )
+        .bind(downloadsSince)
+        .all(),
     ]);
+
+  const overall = {
+    views: Number(overallViews?.value) || 0,
+    visitors: Number(overallVisitors?.value) || 0,
+    downloads: Number(overallDownloads?.value) || 0,
+  };
+  const today = {
+    views: Number(todayViews?.value) || 0,
+    visitors: Number(todayVisitors?.value) || 0,
+    downloads: Number(todayDownloads?.value) || 0,
+  };
+  const period = {
+    views: Number(periodViews?.value) || 0,
+    visitors: Number(periodVisitors?.value) || 0,
+    downloads: Number(periodDownloads?.value) || 0,
+  };
 
   let githubDownloadCount = null;
   try {
@@ -91,10 +173,11 @@ export async function onRequestGet({ request, env }) {
     );
     if (response.ok) {
       const release = await response.json();
-      githubDownloadCount = (release.assets || []).reduce(
+      const total = (release.assets || []).reduce(
         (sum, asset) => sum + Number(asset.download_count || 0),
         0,
       );
+      githubDownloadCount = Math.max(0, total - githubBaseline);
     }
   } catch {
     githubDownloadCount = null;
@@ -103,10 +186,12 @@ export async function onRequestGet({ request, env }) {
   return json({
     generatedAt: now,
     days,
-    overall: overallResult || { views: 0, downloads: 0, visitors: 0 },
-    today: todayResult || { views: 0, downloads: 0, visitors: 0 },
-    period: periodResult || { views: 0, downloads: 0, visitors: 0 },
-    daily: dailyResult.results || [],
+    overall,
+    today,
+    period,
+    daily: (dailyResult.results || []).filter(
+      (day) => Number(day.views) || Number(day.downloads) || Number(day.visitors),
+    ),
     recentDownloads: recentResult.results || [],
     githubDownloadCount,
   });
