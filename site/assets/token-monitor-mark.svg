@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Token Monitor">
+  <defs>
+    <linearGradient id="mark-bg" x1="8" y1="6" x2="55" y2="59" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3A70F1"/>
+      <stop offset="0.54" stop-color="#3F7AE7"/>
+      <stop offset="1" stop-color="#28BDB0"/>
+    </linearGradient>
+    <linearGradient id="mark-token" x1="26" y1="28" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#315FD7"/>
+      <stop offset="1" stop-color="#27AFA7"/>
+    </linearGradient>
+    <filter id="mark-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1E59C7" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="18" fill="url(#mark-bg)" filter="url(#mark-shadow)"/>
+  <path d="M3 30C3 13 13 3 30 3h14C52 3 61 12 61 27" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M14.5 33.5c4.9-7.8 10.7-11.7 17.5-11.7s12.6 3.9 17.5 11.7c-4.9 7.8-10.7 11.7-17.5 11.7s-12.6-3.9-17.5-11.7Z" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="m32 24.4 6.5 3.8v7.6L32 39.6l-6.5-3.8v-7.6l6.5-3.8Z" fill="#FFFFFF"/>
+  <path d="m32 29.9 2.8 1.6v3.2L32 36.3l-2.8-1.6v-3.2l2.8-1.6Z" fill="url(#mark-token)"/>
+  <path d="M47.5 15.5c.5 2.1 1.5 3.1 3.5 3.6-2 .5-3 1.5-3.5 3.6-.5-2.1-1.5-3.1-3.5-3.6 2-.5 3-1.5 3.5-3.6Z" fill="#FFFFFF" fill-opacity="0.9"/>
+</svg>
