@@ -775,9 +775,9 @@ svg {
 .product-shot-widget {
   position: absolute;
   z-index: 5;
-  right: -10px;
-  bottom: -26px;
-  width: clamp(132px, 27%, 198px);
+  right: -4px;
+  bottom: -18px;
+  width: clamp(118px, 21%, 158px);
   overflow: hidden;
   border: 1px solid rgba(25, 42, 71, 0.15);
   border-radius: 21px;
