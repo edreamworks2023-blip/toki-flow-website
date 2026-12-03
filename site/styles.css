@@ -776,8 +776,8 @@ svg {
   position: absolute;
   z-index: 5;
   right: 0;
-  bottom: -12px;
-  width: clamp(96px, 16%, 124px);
+  bottom: -8px;
+  width: clamp(72px, 12%, 96px);
   overflow: hidden;
   border: 1px solid rgba(25, 42, 71, 0.15);
   border-radius: 21px;
