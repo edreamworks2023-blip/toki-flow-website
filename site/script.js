@@ -114,6 +114,19 @@
     }
   }
 
+  const macDownloadUrl = String(release.macDownloadUrl || "").trim();
+  document.querySelectorAll("[data-download-mac]").forEach((link) => {
+    if (!macDownloadUrl) {
+      link.href = "#download";
+      return;
+    }
+    link.href = macDownloadUrl;
+    link.setAttribute("download", release.macFileName || "");
+    link.addEventListener("click", () => {
+      trackEvent("download", "/download/macos");
+    });
+  });
+
   document.querySelectorAll("[data-unconfigured-link]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();

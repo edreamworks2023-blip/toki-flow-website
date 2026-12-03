@@ -5162,6 +5162,9 @@ svg {
 }
 
 .download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 31px;
 }
 
@@ -5175,6 +5178,19 @@ svg {
 .button-download .windows-icon {
   width: 23px;
   height: 23px;
+}
+
+.button-download .mac-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.button-download-mac {
+  min-width: 265px;
+}
+
+.button-download-mac small {
+  color: #7d8798;
 }
 
 .button-download > span {
