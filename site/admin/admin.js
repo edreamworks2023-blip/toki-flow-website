@@ -2,6 +2,9 @@ const loginView = document.querySelector("#login-view");
 const dashboardView = document.querySelector("#dashboard-view");
 const loginForm = document.querySelector("#login-form");
 const loginError = document.querySelector("#login-error");
+const settingsLayer = document.querySelector("#settings-layer");
+const passwordForm = document.querySelector("#password-form");
+const passwordError = document.querySelector("#password-error");
 const toast = document.querySelector("#toast");
 let selectedDays = 7;
 let toastTimer = null;
@@ -34,6 +37,19 @@ const showLogin = () => {
 const showDashboard = () => {
   loginView.hidden = true;
   dashboardView.hidden = false;
+};
+
+const openSettings = () => {
+  settingsLayer.hidden = false;
+  document.body.classList.add("sheet-open");
+  passwordError.textContent = "";
+  passwordForm.reset();
+  passwordForm.elements.currentPassword.focus();
+};
+
+const closeSettings = () => {
+  settingsLayer.hidden = true;
+  document.body.classList.remove("sheet-open");
 };
 
 const renderChart = (days) => {
@@ -126,7 +142,7 @@ loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector("button");
-  const password = form.elements.password.value;
+  const password = form.elements.adminKey.value;
   loginError.textContent = "";
   button.disabled = true;
   button.textContent = "验证中…";
@@ -184,6 +200,53 @@ document.querySelector("#refresh-button").addEventListener("click", async () => 
 document.querySelector("#logout-button").addEventListener("click", async () => {
   await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" });
   showLogin();
+});
+
+document.querySelector("#settings-button").addEventListener("click", openSettings);
+document.querySelector("#close-settings").addEventListener("click", closeSettings);
+document.querySelector("#cancel-settings").addEventListener("click", closeSettings);
+document.querySelector("#settings-backdrop").addEventListener("click", closeSettings);
+
+passwordForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  passwordError.textContent = "";
+  const form = event.currentTarget;
+  const currentPassword = form.elements.currentPassword.value;
+  const newPassword = form.elements.newPassword.value;
+  const confirmPassword = form.elements.confirmPassword.value;
+  if (newPassword !== confirmPassword) {
+    passwordError.textContent = "两次输入的新密码不一致";
+    return;
+  }
+  if (newPassword.length < 12) {
+    passwordError.textContent = "新密码至少需要 12 个字符";
+    return;
+  }
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "更新中…";
+  try {
+    const response = await fetch("/api/admin/password", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "更新密码失败");
+    form.reset();
+    closeSettings();
+    showToast("登录密码已更新");
+  } catch (error) {
+    passwordError.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "更新密码";
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !settingsLayer.hidden) closeSettings();
 });
 
 loadStats().catch(() => showLogin());

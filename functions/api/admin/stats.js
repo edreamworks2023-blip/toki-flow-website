@@ -83,6 +83,9 @@ export async function onRequestGet({ request, env }) {
           Accept: "application/vnd.github+json",
           "User-Agent": "Token-Monitor-Admin",
           "X-GitHub-Api-Version": "2022-11-28",
+          ...(env.GITHUB_TOKEN
+            ? { Authorization: `Bearer ${env.GITHUB_TOKEN}` }
+            : {}),
         },
       },
     );

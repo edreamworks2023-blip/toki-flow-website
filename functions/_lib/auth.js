@@ -55,10 +55,51 @@ export const hashPassword = async (password, salt) => {
   return toBase64Url(new Uint8Array(bits));
 };
 
+export const getPasswordRecord = async (env) => {
+  if (env.DB) {
+    try {
+      const stored = await env.DB.prepare(
+        "SELECT password_salt, password_hash FROM admin_settings WHERE id = 1",
+      ).first();
+      if (stored?.password_salt && stored?.password_hash) {
+        return {
+          salt: stored.password_salt,
+          hash: stored.password_hash,
+        };
+      }
+    } catch {
+      // Fall back to deployment secrets until the admin settings table is available.
+    }
+  }
+  if (!env.ADMIN_PASSWORD_SALT || !env.ADMIN_PASSWORD_HASH) return null;
+  return {
+    salt: env.ADMIN_PASSWORD_SALT,
+    hash: env.ADMIN_PASSWORD_HASH,
+  };
+};
+
 export const verifyPassword = async (password, env) => {
-  if (!env.ADMIN_PASSWORD_SALT || !env.ADMIN_PASSWORD_HASH) return false;
-  const actual = await hashPassword(String(password || ""), env.ADMIN_PASSWORD_SALT);
-  return constantTimeEqual(fromBase64Url(actual), fromBase64Url(env.ADMIN_PASSWORD_HASH));
+  const record = await getPasswordRecord(env);
+  if (!record) return false;
+  const actual = await hashPassword(String(password || ""), record.salt);
+  return constantTimeEqual(fromBase64Url(actual), fromBase64Url(record.hash));
+};
+
+export const updatePassword = async (password, env) => {
+  if (!env.DB) throw new Error("密码数据库不可用");
+  const salt = toBase64Url(crypto.getRandomValues(new Uint8Array(18)));
+  const hash = await hashPassword(password, salt);
+  await env.DB.prepare(
+    `INSERT INTO admin_settings
+      (id, password_salt, password_hash, updated_at)
+     VALUES (1, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET
+       password_salt = excluded.password_salt,
+       password_hash = excluded.password_hash,
+       updated_at = excluded.updated_at`,
+  )
+    .bind(salt, hash, Date.now())
+    .run();
 };
 
 export const createSessionCookie = async (env) => {
