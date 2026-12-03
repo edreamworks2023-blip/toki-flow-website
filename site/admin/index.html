@@ -30,25 +30,28 @@
         <form id="login-form" autocomplete="off">
           <label for="admin-password">管理密码</label>
           <div class="password-row">
-            <input
-              id="admin-password"
-              name="adminKey"
-              type="text"
-              class="masked-input"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              data-lpignore="true"
-              data-1p-ignore="true"
-              data-bwignore="true"
-              placeholder="输入管理密码"
-              required
-            >
+            <div class="secret-control">
+              <input
+                id="admin-password"
+                name="adminKey"
+                type="text"
+                class="masked-input"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                data-lpignore="true"
+                data-1p-ignore="true"
+                data-bwignore="true"
+                placeholder="输入管理密码"
+                required
+              >
+              <button type="button" class="reveal-button" data-reveal-target="admin-password" aria-pressed="false">显示</button>
+            </div>
             <button type="submit">进入后台</button>
           </div>
           <p class="form-error" id="login-error" role="alert"></p>
         </form>
-        <small>此页面不会收录到搜索引擎。</small>
+        <small>不连接系统钥匙串，此页面也不会收录到搜索引擎。</small>
       </div>
     </section>
 
@@ -72,24 +75,48 @@
 
       <div class="stat-grid">
         <article class="stat-card primary">
-          <span>累计页面浏览</span>
+          <div class="stat-label-row">
+            <span>累计页面浏览</span>
+            <button type="button" class="reset-metric" data-reset-metric="views" aria-label="重置页面浏览统计">
+              <span aria-hidden="true">↺</span>
+              <small>重置</small>
+            </button>
+          </div>
           <strong id="total-views">0</strong>
           <small id="today-views">今日 0 次</small>
         </article>
         <article class="stat-card">
-          <span>独立访客</span>
+          <div class="stat-label-row">
+            <span>独立访客</span>
+            <button type="button" class="reset-metric" data-reset-metric="visitors" aria-label="重置独立访客统计">
+              <span aria-hidden="true">↺</span>
+              <small>重置</small>
+            </button>
+          </div>
           <strong id="total-visitors">0</strong>
           <small id="period-visitors">所选时段 0 人</small>
         </article>
         <article class="stat-card">
-          <span>下载启动</span>
+          <div class="stat-label-row">
+            <span>官网下载点击</span>
+            <button type="button" class="reset-metric" data-reset-metric="downloads" aria-label="重置官网下载点击统计">
+              <span aria-hidden="true">↺</span>
+              <small>重置</small>
+            </button>
+          </div>
           <strong id="total-downloads">0</strong>
           <small id="period-downloads">所选时段 0 次</small>
         </article>
         <article class="stat-card accent">
-          <span>GitHub 实际下载</span>
+          <div class="stat-label-row">
+            <span>GitHub 下载请求</span>
+            <button type="button" class="reset-metric" data-reset-metric="github" aria-label="重置 GitHub 下载请求统计">
+              <span aria-hidden="true">↺</span>
+              <small>重置</small>
+            </button>
+          </div>
           <strong id="github-downloads">—</strong>
-          <small>公开 Release 下载计数</small>
+          <small>仅汇总计数 · 不含逐次信息</small>
         </article>
       </div>
 
@@ -126,6 +153,7 @@
           </table>
           <div class="empty-state" id="downloads-empty">暂时还没有下载记录。</div>
         </div>
+        <p class="download-source-note">这里只显示从官网下载按钮发起的记录。直接前往 GitHub 下载只能汇总到上方卡片，GitHub 不提供每次下载的时间和地区。</p>
       </article>
     </section>
   </main>
@@ -144,50 +172,62 @@
       <form id="password-form" autocomplete="off">
         <label>
           <span>当前密码</span>
-          <input
-            class="masked-input"
-            name="currentPassword"
-            type="text"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            data-lpignore="true"
-            data-1p-ignore="true"
-            data-bwignore="true"
-            required
-          >
+          <div class="secret-control">
+            <input
+              id="current-password"
+              class="masked-input"
+              name="currentPassword"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-bwignore="true"
+              required
+            >
+            <button type="button" class="reveal-button" data-reveal-target="current-password" aria-pressed="false">显示</button>
+          </div>
         </label>
         <label>
           <span>新密码</span>
-          <input
-            class="masked-input"
-            name="newPassword"
-            type="text"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            data-lpignore="true"
-            data-1p-ignore="true"
-            data-bwignore="true"
-            minlength="12"
-            required
-          >
+          <div class="secret-control">
+            <input
+              id="new-password"
+              class="masked-input"
+              name="newPassword"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-bwignore="true"
+              minlength="12"
+              required
+            >
+            <button type="button" class="reveal-button" data-reveal-target="new-password" aria-pressed="false">显示</button>
+          </div>
         </label>
         <label>
           <span>确认新密码</span>
-          <input
-            class="masked-input"
-            name="confirmPassword"
-            type="text"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            data-lpignore="true"
-            data-1p-ignore="true"
-            data-bwignore="true"
-            minlength="12"
-            required
-          >
+          <div class="secret-control">
+            <input
+              id="confirm-password"
+              class="masked-input"
+              name="confirmPassword"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-bwignore="true"
+              minlength="12"
+              required
+            >
+            <button type="button" class="reveal-button" data-reveal-target="confirm-password" aria-pressed="false">显示</button>
+          </div>
         </label>
         <p class="form-error" id="password-error" role="alert"></p>
         <div class="settings-actions">
@@ -195,6 +235,20 @@
           <button type="submit" class="primary-button">更新密码</button>
         </div>
       </form>
+    </section>
+  </div>
+
+  <div class="reset-layer" id="reset-layer" hidden>
+    <button class="settings-backdrop" id="reset-backdrop" type="button" aria-label="取消重置"></button>
+    <section class="reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="reset-title">
+      <span class="reset-icon">↺</span>
+      <h2 id="reset-title">重置这项统计？</h2>
+      <p id="reset-description">原始访问记录不会删除，但此卡片将从现在开始重新累计。</p>
+      <p class="form-error" id="reset-error" role="alert"></p>
+      <div class="settings-actions">
+        <button type="button" class="secondary-button" id="cancel-reset">取消</button>
+        <button type="button" class="danger-button" id="confirm-reset">重置</button>
+      </div>
     </section>
   </div>
 
