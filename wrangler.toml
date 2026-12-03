@@ -1,0 +1,9 @@
+name = "token-monitor"
+pages_build_output_dir = "./site"
+compatibility_date = "2026-12-03"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "token-monitor-analytics"
+database_id = "28d4ade4-d71b-4a01-ba24-09f6d2f29ddf"
+

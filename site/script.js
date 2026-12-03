@@ -7,6 +7,27 @@
   const toast = document.querySelector("#toast");
   let toastTimer = null;
 
+  const trackEvent = (type, path) => {
+    if (
+      !/^https?:$/.test(location.protocol) ||
+      ["localhost", "127.0.0.1", "::1"].includes(location.hostname)
+    ) {
+      return;
+    }
+    const payload = JSON.stringify({ type, path });
+    const body = new Blob([payload], { type: "application/json" });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("/api/track", body);
+    } else {
+      fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    }
+  };
+
   const formatFileSize = (bytes) => {
     if (!Number.isFinite(bytes) || bytes <= 0) return "—";
     return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -61,6 +82,9 @@
       link.href = downloadUrl;
       link.removeAttribute("data-download");
       link.setAttribute("download", release.fileName || "");
+      link.addEventListener("click", () => {
+        trackEvent("download", "/download/windows");
+      });
     } else {
       link.href = "#download";
       link.addEventListener("click", () => {
@@ -76,6 +100,9 @@
     if (downloadUrl) {
       primaryDownload.href = downloadUrl;
       primaryDownload.setAttribute("download", release.fileName || "");
+      primaryDownload.addEventListener("click", () => {
+        trackEvent("download", "/download/windows");
+      });
       const note = document.querySelector("#release-note");
       if (note) note.textContent = "下载由 GitHub Releases 提供。安装前请核对文件名与 SHA-256。";
     } else {
@@ -230,4 +257,9 @@
   });
 
   updateProgress();
+
+  if (!sessionStorage.getItem("tm-page-view-recorded")) {
+    trackEvent("view", location.pathname || "/");
+    sessionStorage.setItem("tm-page-view-recorded", "1");
+  }
 })();

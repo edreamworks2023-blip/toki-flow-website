@@ -2,7 +2,7 @@ window.TOKEN_LENS_RELEASE = {
   version: "1.6.0",
   fileName: "Token-Monitor-1.6.0-win-x64.exe",
   fileSize: 113065350,
-  releaseDate: "2026-11-30",
+  releaseDate: "2026-12-03",
   requirements: "Windows 10/11 x64",
   downloadUrl: "https://github.com/edreamworks2023-blip/token-monitor-website/releases/download/v1.6.0/Token-Monitor-1.6.0-win-x64.exe",
   repositoryUrl: "https://github.com/edreamworks2023-blip/token-monitor-website",

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Token Monitor · Analytics</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/token-monitor-mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a class="brand" href="../">
+      <img src="../assets/token-monitor-mark.svg" alt="" width="34" height="34">
+      <span>Token Monitor</span>
+    </a>
+    <span class="private-label"><i></i> PRIVATE ANALYTICS</span>
+  </header>
+
+  <main>
+    <section class="login-view" id="login-view">
+      <div class="login-card">
+        <span class="login-mark">
+          <img src="../assets/token-monitor-mark.svg" alt="" width="52" height="52">
+        </span>
+        <span class="eyebrow">ADMIN ACCESS</span>
+        <h1>查看 Token Monitor 数据</h1>
+        <p>输入管理密码后，可查看网站访问量、访客数、下载点击和 GitHub 实际下载数。</p>
+        <form id="login-form">
+          <label for="admin-password">管理密码</label>
+          <div class="password-row">
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="输入管理密码"
+              required
+            >
+            <button type="submit">进入后台</button>
+          </div>
+          <p class="form-error" id="login-error" role="alert"></p>
+        </form>
+        <small>此页面不会收录到搜索引擎。</small>
+      </div>
+    </section>
+
+    <section class="dashboard-view" id="dashboard-view" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow">SITE OVERVIEW</span>
+          <h1>网站数据</h1>
+          <p id="updated-label">正在读取数据…</p>
+        </div>
+        <div class="dashboard-actions">
+          <div class="range-switcher" role="group" aria-label="统计时间">
+            <button type="button" class="active" data-days="7">近 7 天</button>
+            <button type="button" data-days="30">近 30 天</button>
+          </div>
+          <button type="button" class="secondary-button" id="refresh-button">刷新</button>
+          <button type="button" class="secondary-button" id="logout-button">退出</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card primary">
+          <span>累计页面浏览</span>
+          <strong id="total-views">0</strong>
+          <small id="today-views">今日 0 次</small>
+        </article>
+        <article class="stat-card">
+          <span>独立访客</span>
+          <strong id="total-visitors">0</strong>
+          <small id="period-visitors">所选时段 0 人</small>
+        </article>
+        <article class="stat-card">
+          <span>下载启动</span>
+          <strong id="total-downloads">0</strong>
+          <small id="period-downloads">所选时段 0 次</small>
+        </article>
+        <article class="stat-card accent">
+          <span>GitHub 实际下载</span>
+          <strong id="github-downloads">—</strong>
+          <small>公开 Release 下载计数</small>
+        </article>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="analytics-card chart-card">
+          <div class="card-heading">
+            <div><h2>访问趋势</h2><p>按香港时间聚合</p></div>
+            <div class="chart-legend"><span><i></i>浏览</span><span><i></i>下载</span></div>
+          </div>
+          <div class="chart" id="traffic-chart" aria-label="访问和下载趋势图"></div>
+        </article>
+
+        <article class="analytics-card period-card">
+          <div class="card-heading">
+            <div><h2>所选时段</h2><p id="period-label">近 7 天</p></div>
+          </div>
+          <dl>
+            <div><dt>页面浏览</dt><dd id="period-views">0</dd></div>
+            <div><dt>独立访客</dt><dd id="period-unique">0</dd></div>
+            <div><dt>下载启动</dt><dd id="period-starts">0</dd></div>
+            <div><dt>下载率</dt><dd id="conversion-rate">—</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <article class="analytics-card downloads-card">
+        <div class="card-heading">
+          <div><h2>最近下载</h2><p>记录下载按钮被点击的时间与地区</p></div>
+        </div>
+        <div class="download-table-wrap">
+          <table>
+            <thead><tr><th>时间</th><th>来源路径</th><th>地区</th></tr></thead>
+            <tbody id="downloads-body"></tbody>
+          </table>
+          <div class="empty-state" id="downloads-empty">暂时还没有下载记录。</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./admin.js"></script>
+</body>
+</html>
+
