@@ -43,7 +43,8 @@
         <a href="#models">Models</a>
         <a href="#agents">Agents</a>
         <a href="#projects">Projects</a>
-        <a href="#discover">Ranks &amp; PET</a>
+        <a href="#discover">Ranks</a>
+        <a href="#pet">PET</a>
         <a href="#download">下载</a>
       </nav>
       <a class="nav-download" href="#download" data-download>下载 Windows 版</a>
@@ -55,7 +56,8 @@
       <a href="#models">Models</a>
       <a href="#agents">Agents</a>
       <a href="#projects">Projects</a>
-      <a href="#discover">Ranks &amp; PET</a>
+      <a href="#discover">Ranks</a>
+      <a href="#pet">PET</a>
       <a href="#download">下载 Windows 版</a>
     </nav>
   </header>
@@ -214,42 +216,72 @@
 
     <section class="discover" id="discover">
       <div class="section-wrap">
-        <div class="discover-grid">
-          <article class="discover-card rank-card reveal">
-            <div class="card-copy">
-              <p class="eyebrow">Ranks</p>
-              <h2>选模型，<br>不靠猜。</h2>
-              <p>在 Toki Flow 内查看 BenchLeader 榜单：综合能力、编程、性价比、智能体、国产模型与最新模型。</p>
-            </div>
-            <div class="rank-illustration" aria-label="模型榜单界面示意">
-              <div class="rank-pills">
-                <span class="active">综合能力</span><span>编程</span><span>性价比</span><span>智能体</span>
-              </div>
-              <div class="rank-columns"><span>模型</span><span>质量</span><span>速度</span><span>成本</span></div>
-              <div class="rank-line"><span><i class="rank-dot purple"></i><b>综合榜单</b></span><em style="--w:86%"></em><em style="--w:64%"></em><em style="--w:48%"></em></div>
-              <div class="rank-line"><span><i class="rank-dot blue"></i><b>编程榜单</b></span><em style="--w:72%"></em><em style="--w:80%"></em><em style="--w:57%"></em></div>
-              <div class="rank-line"><span><i class="rank-dot green"></i><b>性价比榜单</b></span><em style="--w:63%"></em><em style="--w:58%"></em><em style="--w:91%"></em></div>
-              <small>界面示意 · 榜单数据来自 BenchLeader</small>
-            </div>
-          </article>
+        <article class="rank-showcase reveal">
+          <div class="card-copy">
+            <p class="eyebrow">Ranks</p>
+            <h2>选模型，<br>不靠猜。</h2>
+            <p>Toki Flow 内置 BenchLeader 榜单。综合能力、编程、性价比、智能体和最新模型，放在同一个安静的视图里。</p>
+            <p class="card-note">公开榜单数据 · 与官方余额和本机统计分开呈现</p>
+          </div>
+          <div class="rank-shot">
+            <picture>
+              <source srcset="./assets/toki-flow-ranks.webp" type="image/webp">
+              <img
+                src="./assets/toki-flow-ranks.png"
+                width="2120"
+                height="1363"
+                alt="Toki Flow Ranks 界面，展示 BenchLeader 综合榜单、模型质量、速度和成本"
+                loading="lazy"
+              >
+            </picture>
+          </div>
+        </article>
 
-          <article class="discover-card pet-card reveal reveal-delay">
-            <div class="card-copy">
-              <p class="eyebrow">Desktop PET</p>
-              <h2>工作的时候，<br>它也在一起。</h2>
-              <p>尼莫会跟着 Token 与网络活动吐泡泡；也可以换成点点。可拖动、可静音、可随时隐藏。</p>
-            </div>
-            <div class="pet-stage" aria-label="Toki Flow 桌面宠物尼莫">
-              <span class="bubble b1"></span>
-              <span class="bubble b2"></span>
-              <span class="bubble b3"></span>
-              <span class="pet-symbol s1">✦</span>
-              <span class="pet-symbol s2">~</span>
-              <img src="./assets/toki-fish.png" alt="Toki Flow 桌面宠物尼莫">
-              <div class="pet-label">尼莫 · DeepSeek</div>
-            </div>
-          </article>
-        </div>
+        <article class="pet-intro reveal" id="pet" aria-labelledby="pet-title">
+          <div class="pet-intro-heading">
+            <p class="eyebrow">Desktop PET</p>
+            <h2 id="pet-title">工作的时候，<br>它也在一起。</h2>
+            <p>
+              Toki Flow 的桌面 PET 不是另一块数据面板。尼莫和点点待在桌面边缘，
+              用气泡或符号回应 Token 与网络活动，让后台发生的事有一个轻轻的提示。
+            </p>
+          </div>
+
+          <div class="pet-options reveal">
+            <figure class="pet-option pet-option-nemo">
+              <div class="pet-option-stage">
+                <picture>
+                  <source srcset="./assets/toki-flow-pet-nemo.webp" type="image/webp">
+                  <img src="./assets/toki-flow-pet-nemo.png" width="494" height="576" alt="Toki Flow 桌面宠物尼莫吐泡泡的真实窗口截图" loading="lazy">
+                </picture>
+              </div>
+              <figcaption>
+                <b>尼莫</b>
+                <span>Token 或网络活动一来，就从嘴边冒出气泡。</span>
+              </figcaption>
+            </figure>
+
+            <figure class="pet-option pet-option-dots">
+              <div class="pet-option-stage">
+                <picture>
+                  <source srcset="./assets/toki-flow-pet-dots.webp" type="image/webp">
+                  <img src="./assets/toki-flow-pet-dots.png" width="492" height="329" alt="Toki Flow 桌面宠物点点用符号回应活动的真实窗口截图" loading="lazy">
+                </picture>
+              </div>
+              <figcaption>
+                <b>点点</b>
+                <span>旋转点阵配合短促符号，回应正在发生的调用。</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="pet-controls reveal">
+            <div><b>拖动</b><span>放在桌面顺手的位置</span></div>
+            <div><b>右键</b><span>静音、切换宠物或关闭</span></div>
+            <div><b>双击</b><span>打开 Toki Flow</span></div>
+            <div><b>设置</b><span>可随时关闭桌面 PET</span></div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -330,6 +362,10 @@
           <details>
             <summary>Ranks 页面是什么？<span>+</span></summary>
             <p>Ranks 使用 BenchLeader 的公开模型数据，提供综合能力、编程、性价比、智能体、国产模型和最新模型等维度，帮助你比较模型质量和成本。</p>
+          </details>
+          <details>
+            <summary>桌面 PET 是什么？<span>+</span></summary>
+            <p>Toki Flow 提供尼莫和点点两种桌面 PET。它们会根据 Token 与网络活动显示气泡或符号；可以拖动摆放，右键静音、切换或关闭，双击打开主界面，也可以在设置里完全关闭。</p>
           </details>
           <details>
             <summary>如何安装更新，会丢失本机数据吗？<span>+</span></summary>

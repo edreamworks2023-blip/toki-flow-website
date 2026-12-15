@@ -135,7 +135,7 @@ for (const viewport of viewports) {
         title: document.title,
         releaseVersion: document.querySelector('[data-release-version]')?.textContent,
         downloadHref: document.querySelector('[data-download]')?.getAttribute('href'),
-        screenshots: [...document.querySelectorAll('.hero-window img, .hero-widget img, .split-shot img')]
+        screenshots: [...document.querySelectorAll('.hero-window img, .hero-widget img, .split-shot img, .rank-shot img, .pet-option-stage img')]
           .map((image) => ({
             source: image.currentSrc,
             width: image.naturalWidth,
