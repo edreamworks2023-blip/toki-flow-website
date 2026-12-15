@@ -157,7 +157,7 @@ export async function onRequestGet({ request, env }) {
 
   let githubDownloadCount = null;
   try {
-    const repository = env.GITHUB_REPOSITORY || "edreamworks2023-blip/token-monitor-website";
+    const repository = env.GITHUB_REPOSITORY || "edreamworks2023-blip/toki-flow-website";
     const response = await fetch(
       `https://api.github.com/repos/${repository}/releases/latest`,
       {

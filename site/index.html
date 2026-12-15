@@ -4,1300 +4,336 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f8faff">
-  <title>Token Monitor — Keep an eye on your tokens</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>Toki Flow — 把 AI 用量，看清楚。</title>
   <meta
     name="description"
-    content="Token Monitor 在 Windows 本地集中查看 DeepSeek、MiniMax 的余额、消费、Tokens、API 请求与实时趋势。数据与凭据只留在本机。"
+    content="Toki Flow 是本地优先的 AI 用量工作台，集中查看多个模型平台、AI Agents、项目消耗、套餐额度和模型排名。"
   >
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Token Monitor — Keep an eye on your tokens">
+  <meta property="og:title" content="Toki Flow — 把 AI 用量，看清楚。">
   <meta
     property="og:description"
-    content="集中查看 DeepSeek、MiniMax 余额、消费、Tokens 和 API 请求。本地运行，调用内容不上传。"
+    content="一个安静、清晰的 AI 用量工作台。支持 11 个模型服务商、Codex 与 Claude Code 用量、项目统计和 BenchLeader 模型榜单。"
   >
-  <link rel="icon" type="image/svg+xml" href="./assets/token-monitor-mark.svg">
+  <link rel="icon" type="image/png" href="./assets/toki-flow-icon.png">
   <link rel="stylesheet" href="./styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Token Monitor",
+      "name": "Toki Flow",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "1.6.0",
-      "description": "本地运行的 DeepSeek 与 MiniMax 用量监控工具。"
+      "softwareVersion": "1.6.33",
+      "description": "本地优先的多模型 AI 用量工作台。"
     }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-
-  <svg class="svg-defs" aria-hidden="true">
-    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
-      <path d="M5 12h14M14 7l5 5-5 5"></path>
-    </symbol>
-    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
-      <path d="M7 17 17 7M9 7h8v8"></path>
-    </symbol>
-    <symbol id="icon-download" viewBox="0 0 24 24">
-      <path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5"></path>
-      <path d="M5 16.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2.5"></path>
-    </symbol>
-    <symbol id="icon-windows" viewBox="0 0 24 24">
-      <path d="M4 5.7 11 4.5v7H4V5.7Zm8-1.4 8-1.3v8.5h-8V4.3ZM4 12.5h7v7L4 18.3v-5.8Zm8 0h8v8.5l-8-1.3v-7.2Z"></path>
-    </symbol>
-    <symbol id="icon-macos" viewBox="0 0 24 24">
-      <rect x="4" y="4" width="16" height="12" rx="2.5"></rect>
-      <path d="M2.8 19h18.4M9 19h6"></path>
-    </symbol>
-    <symbol id="icon-shield" viewBox="0 0 24 24">
-      <path d="M12 3.2 19 6v5.4c0 4.4-2.8 8-7 9.4-4.2-1.4-7-5-7-9.4V6l7-2.8Z"></path>
-      <path d="m9.1 11.8 1.9 1.9 4-4.2"></path>
-    </symbol>
-    <symbol id="icon-lock" viewBox="0 0 24 24">
-      <rect x="5" y="10" width="14" height="10" rx="3"></rect>
-      <path d="M8.5 10V7.5a3.5 3.5 0 1 1 7 0V10M12 14v2.5"></path>
-    </symbol>
-    <symbol id="icon-activity" viewBox="0 0 24 24">
-      <path d="M3 12h4l2.2-6.5 4.1 13 2.5-6.5H21"></path>
-    </symbol>
-    <symbol id="icon-chart" viewBox="0 0 24 24">
-      <path d="M4 19.5V4.5M4 19.5h16"></path>
-      <path d="m7 15 3.2-4.5 3.1 2.4L18 6.5"></path>
-    </symbol>
-    <symbol id="icon-grid" viewBox="0 0 24 24">
-      <rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect>
-      <rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect>
-      <rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect>
-      <rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect>
-    </symbol>
-    <symbol id="icon-route" viewBox="0 0 24 24">
-      <circle cx="5" cy="6" r="2.2"></circle>
-      <circle cx="19" cy="18" r="2.2"></circle>
-      <path d="M7.2 6H12a4 4 0 0 1 4 4v4.8M16 11.5l3 3 3-3"></path>
-    </symbol>
-    <symbol id="icon-widget" viewBox="0 0 24 24">
-      <rect x="5" y="3.5" width="14" height="17" rx="3"></rect>
-      <path d="M8.5 8h7M8.5 12h4M8.5 16h6"></path>
-    </symbol>
-    <symbol id="icon-sparkles" viewBox="0 0 24 24">
-      <path d="m12 3 1.3 3.7L17 8l-3.7 1.3L12 13l-1.3-3.7L7 8l3.7-1.3L12 3Z"></path>
-      <path d="m18.5 13 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"></path>
-      <path d="m5 14 .7 1.8 1.8.7-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7L5 14Z"></path>
-    </symbol>
-    <symbol id="icon-check" viewBox="0 0 24 24">
-      <path d="m5 12.5 4.3 4L19 6.8"></path>
-    </symbol>
-    <symbol id="icon-chevron" viewBox="0 0 24 24">
-      <path d="m8 10 4 4 4-4"></path>
-    </symbol>
-    <symbol id="icon-copy" viewBox="0 0 24 24">
-      <rect x="8" y="8" width="11" height="12" rx="2"></rect>
-      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path>
-    </symbol>
-    <symbol id="icon-github" viewBox="0 0 24 24">
-      <path d="M9.2 20v-2.6c-3.2.7-4-1.5-4-1.5-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.7 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.1 11.1 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.4-5.4 5.7.4.4.8 1.1.8 2.2V20"></path>
-    </symbol>
-    <symbol id="icon-mail" viewBox="0 0 24 24">
-      <rect x="3.5" y="5" width="17" height="14" rx="3"></rect>
-      <path d="m5 7 7 6 7-6"></path>
-    </symbol>
-    <symbol id="icon-menu" viewBox="0 0 24 24">
-      <path d="M4 7h16M4 12h16M4 17h16"></path>
-    </symbol>
-    <symbol id="icon-x" viewBox="0 0 24 24">
-      <path d="m6 6 12 12M18 6 6 18"></path>
-    </symbol>
-  </svg>
-
+  <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
-    <div class="scroll-progress" id="scroll-progress"></div>
-    <div class="nav-shell">
-      <a class="brand" href="#top" aria-label="Token Monitor 首页">
-        <img class="brand-mark" src="./assets/token-monitor-mark.svg" alt="" width="34" height="34">
-        <span>Token Monitor</span>
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Toki Flow 首页">
+        <img src="./assets/toki-flow-icon.png" width="34" height="34" alt="">
+        <span>Toki Flow</span>
       </a>
-
-      <nav class="primary-nav" id="primary-navigation" aria-label="主要导航">
-        <a href="#features">功能</a>
-        <a href="#data-source">数据来源</a>
-        <a href="#showcase">界面</a>
+      <nav class="desktop-nav" aria-label="主要导航">
+        <a href="#models">Models</a>
+        <a href="#agents">Agents</a>
+        <a href="#projects">Projects</a>
+        <a href="#discover">Ranks &amp; PET</a>
         <a href="#download">下载</a>
-        <a href="#faq">常见问题</a>
       </nav>
-
-      <a class="button button-small button-primary nav-download" href="#download" data-download>
-        <svg><use href="#icon-windows"></use></svg>
-        下载 Windows 版
-      </a>
-
-      <button
-        class="nav-toggle"
-        id="nav-toggle"
-        type="button"
-        aria-label="打开导航"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-      >
-        <svg class="menu-icon"><use href="#icon-menu"></use></svg>
-        <svg class="close-icon"><use href="#icon-x"></use></svg>
+      <a class="nav-download" href="#download" data-download>下载 Windows 版</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航">
+        <span></span><span></span>
       </button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航">
+      <a href="#models">Models</a>
+      <a href="#agents">Agents</a>
+      <a href="#projects">Projects</a>
+      <a href="#discover">Ranks &amp; PET</a>
+      <a href="#download">下载 Windows 版</a>
+    </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main">
     <section class="hero" id="top">
-      <div class="hero-background" aria-hidden="true">
-        <span class="hero-grid"></span>
-        <span class="hero-glow hero-glow-blue"></span>
-        <span class="hero-glow hero-glow-teal"></span>
+      <div class="hero-copy reveal">
+        <p class="eyebrow">AI usage, in one quiet place.</p>
+        <h1>把 AI 用量，<br><span>看清楚。</span></h1>
+        <p class="hero-lead">
+          Toki Flow 把散落在不同模型、Agents 和项目里的消耗，
+          整理成一块清晰、安静的桌面面板。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#download" data-download>下载 Windows 版</a>
+          <a class="text-link" href="#models">进一步了解 <span aria-hidden="true">›</span></a>
+        </div>
+        <p class="hero-meta">
+          v<span data-release-version>1.6.33</span>
+          <span></span>
+          <span data-release-size>114 MB</span>
+          <span></span>
+          Windows 10/11 x64
+          <span></span>
+          安装包不含账号与密钥
+        </p>
       </div>
 
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            KEEP AN EYE ON YOUR TOKENS
-          </div>
-
-          <h1>
-            一眼掌握 AI 用量
-            <span class="gradient-text">数据只留在本机</span>
-          </h1>
-
-          <p class="hero-lead">
-            同步 DeepSeek、MiniMax 官网账单与套餐，集中查看多模型余额、消费、Tokens
-            和 API 请求。也能通过本地网关记录逐次调用，数据只留在你的电脑。
-          </p>
-
-          <div class="hero-actions">
-            <a class="button button-primary button-large" href="#download" data-download>
-              <svg><use href="#icon-windows"></use></svg>
-              免费下载 Windows 版
-              <svg class="button-arrow"><use href="#icon-arrow-right"></use></svg>
-            </a>
-            <a class="button button-secondary button-large" href="#data-source">
-              了解更多
-            </a>
-          </div>
-
-          <div class="hero-meta">
-            <span>
-              <svg><use href="#icon-shield"></use></svg>
-              本地运行
-            </span>
-            <span class="meta-separator" aria-hidden="true"></span>
-            <span>v<span data-release-version>1.6.0</span></span>
-            <span class="meta-separator" aria-hidden="true"></span>
-            <span data-release-size>107.8 MB</span>
-            <span class="meta-separator" aria-hidden="true"></span>
-            <span>Windows 10/11 x64</span>
-          </div>
-
-          <div class="provider-note" aria-label="支持的服务商和模型">
-            <span class="provider-note-label">多平台 · 多模型</span>
-            <span class="provider-chip provider-chip-deepseek">
-              <i>D</i>
-              DeepSeek V4
-            </span>
-            <span class="provider-chip provider-chip-minimax">
-              <i>M</i>
-              MiniMax M3
-            </span>
-            <span class="provider-chip provider-chip-more">支持更多模型</span>
-          </div>
+      <div class="hero-stage reveal reveal-delay" aria-label="Toki Flow 桌面界面">
+        <div class="hero-window">
+          <picture>
+            <source srcset="./assets/toki-flow-dashboard.webp" type="image/webp">
+            <img
+              src="./assets/toki-flow-dashboard.png"
+              width="1768"
+              height="1190"
+              alt="Toki Flow Models 界面，展示 DeepSeek 余额、消费、API 请求、Tokens 与多模型切换"
+            >
+          </picture>
         </div>
-
-        <div class="hero-visual reveal reveal-right" aria-label="Token Monitor 桌面主面板和悬浮窗演示">
-          <div class="visual-halo" aria-hidden="true"></div>
-          <div class="float-note float-note-gateway">
-            <span class="status-orb"></span>
-            <span>
-              <small>本地网关</small>
-              <strong>运行中 · 127.0.0.1</strong>
-            </span>
-            <svg><use href="#icon-check"></use></svg>
-          </div>
-
-          <div class="product-shot-stack">
-            <div class="product-shot-main">
-              <picture>
-                <source srcset="./assets/app-dashboard-demo-v2.webp" type="image/webp">
-                <img
-                  src="./assets/app-dashboard-demo-v2.png"
-                  alt="Token Monitor 桌面主面板演示，显示 DeepSeek 用量、余额、消费、Tokens 与请求统计"
-                  width="2118"
-                  height="1400"
-                  loading="eager"
-                  decoding="async"
-                >
-              </picture>
-              <span class="shot-live-badge"><i></i> LIVE DEMO</span>
-            </div>
-            <div class="product-shot-widget">
-              <picture>
-                <source srcset="./assets/app-widget-demo-v2.webp" type="image/webp">
-                <img
-                  src="./assets/app-widget-demo-v2.png"
-                  alt="Token Monitor 实时悬浮窗演示，显示余额、今日 Tokens、API 请求和实时用量曲线"
-                  width="528"
-                  height="864"
-                  loading="eager"
-                  decoding="async"
-                >
-              </picture>
-            </div>
-          </div>
-
-          <div class="app-window">
-            <div class="app-titlebar">
-              <div class="app-brand">
-                <span class="mini-logo" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>Token Monitor</span>
-              </div>
-              <div class="window-sync">
-                <i></i>
-                刚刚同步
-              </div>
-              <div class="window-controls" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
-
-            <div class="app-body">
-              <aside class="app-sidebar">
-                <div class="app-sidebar-label">账户</div>
-                <div class="app-account active">
-                  <span class="app-provider deepseek">D</span>
-                  <span>
-                    <strong>DeepSeek</strong>
-                    <small>按量余额</small>
-                  </span>
-                  <i></i>
-                </div>
-                <div class="app-account">
-                  <span class="app-provider minimax">M</span>
-                  <span>
-                    <strong>MiniMax</strong>
-                    <small>余额与套餐</small>
-                  </span>
-                  <i></i>
-                </div>
-
-                <div class="app-sidebar-label app-workbench-label">工作台</div>
-                <div class="app-nav-item active">
-                  <svg><use href="#icon-grid"></use></svg>
-                  概览
-                </div>
-                <div class="app-nav-item">
-                  <svg><use href="#icon-activity"></use></svg>
-                  调用记录
-                </div>
-                <div class="app-nav-item">
-                  <span class="settings-gear">⚙</span>
-                  设置与连接
-                </div>
-
-                <div class="app-gateway-card">
-                  <div>
-                    <i></i>
-                    <strong>本地网关</strong>
-                    <span>在线</span>
-                  </div>
-                  <p>精确记录请求与 Tokens</p>
-                  <small>配置调用地址 <span>›</span></small>
-                </div>
-
-                <div class="app-local-note">
-                  <svg><use href="#icon-shield"></use></svg>
-                  凭据仅保存在本机
-                </div>
-              </aside>
-
-              <section class="app-main">
-                <div class="app-page-head">
-                  <div>
-                    <small>DEEPSEEK <i></i> USAGE OVERVIEW</small>
-                    <h2>DeepSeek 用量</h2>
-                    <p>在一个地方掌握余额、消费和模型调用。</p>
-                  </div>
-                  <div class="app-head-actions">
-                    <span>10:24 更新</span>
-                    <i>↻</i>
-                    <button type="button" tabindex="-1">设置</button>
-                  </div>
-                </div>
-
-                <div class="app-range-row">
-                  <div class="app-range">
-                    <span>今日</span>
-                    <span class="active">近 7 天</span>
-                    <span>近 30 天</span>
-                    <span>全部</span>
-                  </div>
-                  <small>11月24日 — 11月30日</small>
-                </div>
-
-                <div class="app-metric-grid">
-                  <article class="app-metric-card">
-                    <div><span class="metric-symbol wallet"></span>账户余额 <small>官方</small></div>
-                    <strong>¥ 286.42</strong>
-                    <p>较昨日 <span>−¥12.68</span></p>
-                    <div class="tiny-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                  </article>
-                  <article class="app-metric-card">
-                    <div><span class="metric-symbol coins"></span>消费金额</div>
-                    <strong>¥ 48.73</strong>
-                    <p>所选时段 · 累计</p>
-                  </article>
-                  <article class="app-metric-card">
-                    <div><span class="metric-symbol requests"></span>API 请求</div>
-                    <strong>3,842</strong>
-                    <p>成功率 <span class="positive">99.8%</span></p>
-                  </article>
-                  <article class="app-metric-card">
-                    <div><span class="metric-symbol tokens"></span>Tokens</div>
-                    <strong>12.8M</strong>
-                    <p>输入 9.1M · 输出 3.7M</p>
-                  </article>
-                </div>
-
-                <div class="app-analytics-grid">
-                  <article class="app-chart-card">
-                    <div class="app-card-head">
-                      <div>
-                        <strong>消费走势</strong>
-                        <p>余额变化推算的真实支出</p>
-                      </div>
-                      <div class="app-segment">
-                        <span class="active">消费</span>
-                        <span>请求</span>
-                        <span>Tokens</span>
-                      </div>
-                    </div>
-                    <div class="app-chart-total">
-                      <strong>¥48.73</strong>
-                      <span>比上周少 8.4%</span>
-                    </div>
-                    <div class="app-chart-stage">
-                      <div class="chart-y-labels">
-                        <span>12</span><span>8</span><span>4</span><span>0</span>
-                      </div>
-                      <div class="mock-bar-chart" role="img" aria-label="模拟近七日消费柱状图">
-                        <i style="--bar: 44%"></i>
-                        <i style="--bar: 62%"></i>
-                        <i style="--bar: 51%"></i>
-                        <i style="--bar: 78%"></i>
-                        <i style="--bar: 67%"></i>
-                        <i style="--bar: 91%"></i>
-                        <i style="--bar: 73%"></i>
-                      </div>
-                    </div>
-                    <div class="chart-x-labels">
-                      <span>周一</span><span>周二</span><span>周三</span><span>周四</span>
-                      <span>周五</span><span>周六</span><span>周日</span>
-                    </div>
-                  </article>
-
-                  <article class="app-plan-card">
-                    <div class="app-card-head">
-                      <div>
-                        <strong>订阅与重置</strong>
-                        <p>套餐额度和模型重置时间</p>
-                      </div>
-                    </div>
-                    <div class="plan-name-row">
-                      <span class="plan-badge">MiniMax M</span>
-                      <span>标准套餐</span>
-                    </div>
-                    <div class="quota-block">
-                      <div><span>本周额度</span><strong>68%</strong></div>
-                      <div class="quota-track"><i></i></div>
-                      <small>6 天 12 小时后重置</small>
-                    </div>
-                    <div class="quota-block">
-                      <div><span>5h Tokens</span><strong>42%</strong></div>
-                      <div class="quota-track short"><i></i></div>
-                    </div>
-                    <div class="heatmap-preview">
-                      <div>
-                        <strong>调用热力图</strong>
-                        <span>最近 18 周</span>
-                      </div>
-                      <div class="mini-heatmap-months" aria-hidden="true">
-                        <span>9月</span><span>10月</span><span>11月</span>
-                      </div>
-                      <div class="mini-heatmap-body">
-                        <div class="mini-heatmap-weekdays" aria-hidden="true">
-                          <span>一</span><span>三</span><span>五</span><span>日</span>
-                        </div>
-                        <div class="mini-heatmap" aria-label="最近 18 周调用热力图" data-heatmap></div>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-
-                <div class="app-bottom-row">
-                  <div class="app-model-row">
-                    <span class="model-dot"></span>
-                    <strong>deepseek-chat</strong>
-                    <span>58.4%</span>
-                    <div><i></i></div>
-                  </div>
-                  <div class="app-model-row">
-                    <span class="model-dot teal"></span>
-                    <strong>deepseek-reasoner</strong>
-                    <span>31.2%</span>
-                    <div><i></i></div>
-                  </div>
-                  <div class="app-model-row">
-                    <span class="model-dot coral"></span>
-                    <strong>MiniMax-M2</strong>
-                    <span>10.4%</span>
-                    <div><i></i></div>
-                  </div>
-                </div>
-              </section>
-            </div>
-          </div>
-
-          <div class="floating-widget" aria-label="Token Monitor 悬浮窗演示">
-            <div class="widget-head">
-              <span class="mini-logo" aria-hidden="true"><i></i><i></i><i></i></span>
-              <strong>Token Monitor</strong>
-              <div><span class="active">D</span><span>M</span></div>
-            </div>
-            <div class="widget-balance">
-              <span class="app-provider deepseek">D</span>
-              <div>
-                <small>DeepSeek 余额</small>
-                <strong>¥286.42</strong>
-              </div>
-              <div class="widget-spend"><small>今日消费</small><strong>¥12.68</strong></div>
-            </div>
-            <div class="widget-metrics">
-              <div>
-                <small>TOKENS</small>
-                <strong>2.46M</strong>
-                <span>今日</span>
-              </div>
-              <div>
-                <small>API 请求</small>
-                <strong>1,284</strong>
-                <span>今日调用</span>
-              </div>
-            </div>
-            <div class="widget-price">
-              <span>每百万 Tokens</span>
-              <strong>¥2.0 · ¥8.0</strong>
-              <small>官方低峰价</small>
-            </div>
-            <div class="widget-chart">
-              <div><strong>实时 Tokens</strong><span>每 1 秒采样</span></div>
-              <svg viewBox="0 0 210 58" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="widget-chart-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#4b74e5" stop-opacity=".27"></stop>
-                    <stop offset="100%" stop-color="#4b74e5" stop-opacity="0"></stop>
-                  </linearGradient>
-                </defs>
-                <path
-                  class="widget-area"
-                  d="M0 48 C12 39 21 42 31 31 S52 46 66 34 S91 11 105 24 S123 38 136 17 S160 30 174 19 S195 24 210 8 V58 H0Z"
-                ></path>
-                <path
-                  class="widget-line"
-                  d="M0 48 C12 39 21 42 31 31 S52 46 66 34 S91 11 105 24 S123 38 136 17 S160 30 174 19 S195 24 210 8"
-                ></path>
-              </svg>
-            </div>
-            <div class="widget-footer">
-              <span><i></i>网关在线 · 3 秒前更新</span>
-              <span>双击展开</span>
-            </div>
-          </div>
-
-          <div class="floating-badge floating-badge-live" aria-hidden="true">
-            <span class="live-ring"></span>
-            <div><small>REAL-TIME</small><strong>1,284 req / day</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container trust-strip reveal">
-        <div>
-          <svg><use href="#icon-lock"></use></svg>
-          <span><strong>凭据本地加密</strong><small>Windows DPAPI / macOS 钥匙串</small></span>
-        </div>
-        <div>
-          <svg><use href="#icon-route"></use></svg>
-          <span><strong>精确请求记录</strong><small>本地网关只监听 127.0.0.1</small></span>
-        </div>
-        <div>
-          <svg><use href="#icon-chart"></use></svg>
-          <span><strong>多平台统一视图</strong><small>多服务商 · 多模型 · 统一口径</small></span>
-        </div>
-        <div>
-          <svg><use href="#icon-widget"></use></svg>
-          <span><strong>不打断工作流</strong><small>可置顶桌面悬浮窗</small></span>
+        <div class="hero-widget" aria-label="Toki Flow 悬浮窗">
+          <picture>
+            <source srcset="./assets/toki-flow-widget.webp" type="image/webp">
+            <img
+              src="./assets/toki-flow-widget.png"
+              width="342"
+              height="560"
+              alt="Toki Flow 悬浮窗，显示余额、今日消费、Tokens、API 请求与实时曲线"
+            >
+          </picture>
         </div>
       </div>
     </section>
 
-    <section class="section data-source-section" id="data-source">
-      <div class="container">
-        <div class="section-heading data-source-heading reveal">
-          <div class="eyebrow">OFFICIAL DATA, LOCAL CONTROL</div>
-          <h2>直接同步官网数据，<br>账单口径更完整。</h2>
+    <section class="providers" aria-labelledby="providers-title">
+      <div class="section-wrap providers-wrap reveal">
+        <p class="eyebrow" id="providers-title">11 个平台，一套用量视图</p>
+        <div class="provider-list">
+          <span><img src="./assets/providers/deepseek.svg" alt=""><b>DeepSeek</b></span>
+          <span><img src="./assets/providers/minimax.svg" alt=""><b>MiniMax</b></span>
+          <span><img src="./assets/providers/openai.svg" alt=""><b>OpenAI</b></span>
+          <span><img src="./assets/providers/anthropic.svg" alt=""><b>Claude</b></span>
+          <span><img src="./assets/providers/googlegemini.svg" alt=""><b>Gemini</b></span>
+          <span><img src="./assets/providers/x.svg" alt=""><b>Grok</b></span>
+          <span><img src="./assets/providers/qwen.svg" alt=""><b>Qwen</b></span>
+          <span><img src="./assets/providers/moonshotai.svg" alt=""><b>Kimi</b></span>
+          <span><img src="./assets/providers/mistralai.svg" alt=""><b>Mistral</b></span>
+          <span><img src="./assets/providers/perplexity.svg" alt=""><b>Perplexity</b></span>
+          <span><img src="./assets/providers/ollama.svg" alt=""><b>Ollama</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story story-models" id="models">
+      <div class="section-wrap">
+        <div class="story-heading centered reveal">
+          <p class="eyebrow">Models</p>
+          <h2>一个视图，<br>读完所有模型。</h2>
           <p>
-            Token Monitor 不只统计经过本地网关的调用，还能从 DeepSeek、MiniMax
-            官方网页同步账户账单、订阅套餐与用量。官网数据和本地统计是两套口径：
-            账单与套餐以官网同步更准确，逐次请求则看本地统计更完整。
+            余额、消费、Tokens、请求、套餐额度和模型分布。
+            官网账单与本地统计各自说清楚，不再混在一起。
           </p>
         </div>
-
-        <div class="source-grid">
-          <article class="source-card source-official reveal">
-            <div class="source-card-head">
-              <span class="source-icon">
-                <svg><use href="#icon-route"></use></svg>
-              </span>
-              <span class="source-badge">更贴近最终账单</span>
-            </div>
-            <span class="feature-kicker">OFFICIAL WEBSITE DATA</span>
-            <h3>官网同步</h3>
-            <p>
-              使用本机保存的官方网页登录会话读取平台数据。它可以显示本地网关看不到的订阅套餐、
-              套餐余量、全部套餐资费，以及模型闲时与忙时价格。
-            </p>
-            <ul class="source-points">
-              <li><svg><use href="#icon-check"></use></svg>订阅计划、到期时间与套餐余量</li>
-              <li><svg><use href="#icon-check"></use></svg>官方消费记录与当前账户账单口径</li>
-              <li><svg><use href="#icon-check"></use></svg>Go、Explore、Build 等套餐资费</li>
-              <li><svg><use href="#icon-check"></use></svg>DeepSeek 模型闲时价与忙时价</li>
-            </ul>
-            <div class="official-data-visual">
-              <div class="official-ledger-head">
-                <div><small>OFFICIAL ACCOUNT</small><strong>官网账单同步</strong></div>
-                <span><i></i> 已同步</span>
-              </div>
-              <div class="official-ledger-row">
-                <span>MiniMax M Plan</span>
-                <strong>已订阅</strong>
-                <small>12月31日到期</small>
-              </div>
-              <div class="official-plan-bars">
-                <div>
-                  <span>文本 · 5 小时额度</span>
-                  <div><i style="width: 42%"></i></div>
-                  <strong>42%</strong>
-                </div>
-                <div>
-                  <span>文本 · 本周额度</span>
-                  <div><i style="width: 68%"></i></div>
-                  <strong>68%</strong>
-                </div>
-              </div>
-            </div>
+        <div class="story-shot reveal reveal-delay">
+          <picture>
+            <source srcset="./assets/toki-flow-dashboard.webp" type="image/webp">
+            <img src="./assets/toki-flow-dashboard.png" width="1768" height="1190" alt="Toki Flow Models 多模型用量面板" loading="lazy">
+          </picture>
+        </div>
+        <div class="feature-row reveal">
+          <article>
+            <span class="feature-symbol blue"></span>
+            <h3>余额与套餐</h3>
+            <p>官方余额、5 小时额度和周额度，更新后自然呈现。</p>
           </article>
-
-          <article class="source-card source-local reveal">
-            <div class="source-card-head">
-              <span class="source-icon teal">
-                <svg><use href="#icon-activity"></use></svg>
-              </span>
-              <span class="source-badge teal">逐次请求可见</span>
-            </div>
-            <span class="feature-kicker">LOCAL GATEWAY DATA</span>
-            <h3>本地统计</h3>
-            <p>
-              经过 Token Monitor 本地网关的请求单独计数。它适合观察每次调用的模型、Tokens、
-              缓存命中、耗时与成功状态，并与官网账单数据并列展示。
-            </p>
-            <ul class="source-points">
-              <li><svg><use href="#icon-check"></use></svg>每次 API 请求的数量与成功率</li>
-              <li><svg><use href="#icon-check"></use></svg>输入、输出与缓存命中 Tokens</li>
-              <li><svg><use href="#icon-check"></use></svg>模型分布、调用耗时与实时趋势</li>
-              <li><svg><use href="#icon-check"></use></svg>只监听 127.0.0.1，数据留在本机</li>
-            </ul>
-            <div class="local-data-visual">
-              <div class="local-request-row">
-                <span><i></i>10:24:16</span>
-                <strong>deepseek-v4-pro</strong>
-                <span>18,420 Tokens</span>
-                <em>200</em>
-              </div>
-              <div class="local-request-row">
-                <span><i></i>10:23:51</span>
-                <strong>minimax-m3</strong>
-                <span>42,810 Tokens</span>
-                <em>200</em>
-              </div>
-              <div class="local-request-foot">
-                <span>本地网关</span>
-                <strong><i></i>运行中 · 127.0.0.1</strong>
-              </div>
-            </div>
+          <article>
+            <span class="feature-symbol amber"></span>
+            <h3>成本与资费</h3>
+            <p>消费趋势、官方价格、缓存命中与模型闲忙时费率。</p>
+          </article>
+          <article>
+            <span class="feature-symbol mint"></span>
+            <h3>调用与热力图</h3>
+            <p>看清请求分布、模型占比和高频使用时段。</p>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="pricing-preview reveal">
-          <div class="pricing-preview-head">
-            <div>
-              <span class="feature-kicker">PLAN & MODEL PRICING</span>
-              <h3>套餐和模型价格，也能集中在同一处查看。</h3>
-            </div>
-            <p>官网同步后，可以直接查看套餐余量、订阅方案及模型计费时段。</p>
-          </div>
+    <section class="story story-dark" id="agents">
+      <div class="section-wrap split-layout">
+        <div class="split-copy reveal">
+          <p class="eyebrow">AI Agents</p>
+          <h2>Codex 和 Claude Code，<br>用了多少，一目了然。</h2>
+          <p>
+            Toki Flow 自动读取本机会话日志，把完整 Usage 归到对应的 AI Agent。
+            不需要改变工作流，也不必手动记账。
+          </p>
+          <ul class="clean-list">
+            <li><span>01</span>自动识别 Codex、Claude Code 与 WorkBuddy</li>
+            <li><span>02</span>Tokens、请求数、输入输出与模型明细</li>
+            <li><span>03</span>全部在本机读取和汇总</li>
+          </ul>
+        </div>
+        <div class="split-shot dark-shot reveal reveal-delay">
+          <picture>
+            <source srcset="./assets/toki-flow-agents.webp" type="image/webp">
+            <img src="./assets/toki-flow-agents.png" width="1768" height="1190" alt="Toki Flow AI Agents 用量页面" loading="lazy">
+          </picture>
+        </div>
+      </div>
+    </section>
 
-          <div class="pricing-preview-grid">
-            <article class="price-schedule-card">
-              <div class="price-card-title">
-                <div><span class="app-provider deepseek">D</span><strong>DeepSeek V4 Flash</strong></div>
-                <span>USD / 1M Tokens</span>
-              </div>
-              <div class="price-table">
-                <div class="price-table-head"><span>计费时段</span><span>缓存命中</span><span>输入</span><span>输出</span></div>
-                <div><span><i class="price-time off"></i>闲时</span><strong>$0.003</strong><strong>$0.15</strong><strong>$0.60</strong></div>
-                <div><span><i class="price-time peak"></i>忙时</span><strong>$0.006</strong><strong>$0.30</strong><strong>$1.20</strong></div>
-              </div>
-              <small>示例价格来自当前应用内置标准，最终以官方页面与账单为准。</small>
-            </article>
-
-            <article class="plan-price-card">
-              <div class="price-card-title">
-                <div><span class="app-provider minimax">M</span><strong>MiniMax M Plan</strong></div>
-                <span>套餐资费</span>
-              </div>
-              <div class="plan-price-tier">
-                <span>Go</span><strong>¥49<small>/ 月</small></strong><em>1× 额度</em>
-              </div>
-              <div class="plan-price-tier featured">
-                <span>Explore</span><strong>¥119<small>/ 月</small></strong><em>3× 额度</em>
-              </div>
-              <div class="plan-price-tier">
-                <span>Build</span><strong>¥469<small>/ 月</small></strong><em>12× 额度</em>
-              </div>
-              <small>年付方案与额度以官方页面展示为准。</small>
-            </article>
+    <section class="story story-projects" id="projects">
+      <div class="section-wrap split-layout split-reverse">
+        <div class="split-shot reveal">
+          <picture>
+            <source srcset="./assets/toki-flow-projects.webp" type="image/webp">
+            <img src="./assets/toki-flow-projects.png" width="1768" height="1190" alt="Toki Flow Projects 项目用量页面" loading="lazy">
+          </picture>
+        </div>
+        <div class="split-copy reveal reveal-delay">
+          <p class="eyebrow">Projects</p>
+          <h2>按项目，<br>而不是按账户。</h2>
+          <p>
+            用量会自动归入正在工作的目录。哪个项目消耗最多、用了哪些模型、
+            今天产生了多少 Tokens，不需要手工筛选。
+          </p>
+          <div class="inline-note">
+            <strong>项目级统计</strong>
+            <span>Tokens · 消费 · 请求 · 模型 · Agent</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section feature-section" id="features">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow">EVERYTHING IN ONE PLACE</div>
-          <h2>该看的，都在一块屏幕上。</h2>
-          <p>把散落在不同控制台的信息整理成一张清晰、实时的用量地图。</p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="feature-card provider-feature reveal">
-            <div class="feature-copy">
-              <span class="feature-kicker">MULTI-PLATFORM & MODELS</span>
-              <h3>多平台、多模型统一监控</h3>
-              <p>从账户余额、官网套餐到不同模型的调用与资费，都在同一个工作台查看。</p>
+    <section class="discover" id="discover">
+      <div class="section-wrap">
+        <div class="discover-grid">
+          <article class="discover-card rank-card reveal">
+            <div class="card-copy">
+              <p class="eyebrow">Ranks</p>
+              <h2>选模型，<br>不靠猜。</h2>
+              <p>在 Toki Flow 内查看 BenchLeader 榜单：综合能力、编程、性价比、智能体、国产模型与最新模型。</p>
             </div>
-            <div class="provider-accounts-visual">
-              <div class="provider-account-card">
-                <span class="app-provider deepseek">D</span>
-                <div><strong>DeepSeek</strong><small>V4 Flash · V4 Pro · 更多模型</small></div>
-                <span class="online-dot"></span>
-                <strong class="provider-amount">¥ 286.42</strong>
+            <div class="rank-illustration" aria-label="模型榜单界面示意">
+              <div class="rank-pills">
+                <span class="active">综合能力</span><span>编程</span><span>性价比</span><span>智能体</span>
               </div>
-              <div class="provider-account-card">
-                <span class="app-provider minimax">M</span>
-                <div><strong>MiniMax</strong><small>M3 · M3.1 Flash · M Plan</small></div>
-                <span class="online-dot"></span>
-                <strong class="provider-amount">68%</strong>
-              </div>
-              <div class="provider-account-summary">
-                <span>本周总 Tokens</span>
-                <strong>12.8M</strong>
-                <span class="positive">+18.2%</span>
-              </div>
+              <div class="rank-columns"><span>模型</span><span>质量</span><span>速度</span><span>成本</span></div>
+              <div class="rank-line"><span><i class="rank-dot purple"></i><b>综合榜单</b></span><em style="--w:86%"></em><em style="--w:64%"></em><em style="--w:48%"></em></div>
+              <div class="rank-line"><span><i class="rank-dot blue"></i><b>编程榜单</b></span><em style="--w:72%"></em><em style="--w:80%"></em><em style="--w:57%"></em></div>
+              <div class="rank-line"><span><i class="rank-dot green"></i><b>性价比榜单</b></span><em style="--w:63%"></em><em style="--w:58%"></em><em style="--w:91%"></em></div>
+              <small>界面示意 · 榜单数据来自 BenchLeader</small>
             </div>
           </article>
 
-          <article class="feature-card realtime-feature reveal">
-            <span class="feature-icon blue">
-              <svg><use href="#icon-activity"></use></svg>
-            </span>
-            <div class="feature-copy">
-              <span class="feature-kicker">REAL-TIME</span>
-              <h3>Tokens 与 API 请求实时可见</h3>
-              <p>每次调用完成后自动更新柱状趋势、成功率和 Token 构成。</p>
+          <article class="discover-card pet-card reveal reveal-delay">
+            <div class="card-copy">
+              <p class="eyebrow">Desktop PET</p>
+              <h2>工作的时候，<br>它也在一起。</h2>
+              <p>尼莫会跟着 Token 与网络活动吐泡泡；也可以换成点点。可拖动、可静音、可随时隐藏。</p>
             </div>
-            <div class="realtime-visual">
-              <div class="realtime-value">
-                <span>TOKENS / SEC</span>
-                <strong>2,846</strong>
-                <small><i></i>实时采样</small>
-              </div>
-              <div class="realtime-bar-chart" role="img" aria-label="实时 Tokens 柱状趋势">
-                <i style="--bar: 38%"></i>
-                <i style="--bar: 62%"></i>
-                <i style="--bar: 47%"></i>
-                <i style="--bar: 82%"></i>
-                <i style="--bar: 58%"></i>
-                <i style="--bar: 91%"></i>
-                <i style="--bar: 73%"></i>
-                <i style="--bar: 66%"></i>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature-card quota-feature reveal">
-            <span class="feature-icon teal">
-              <svg><use href="#icon-chart"></use></svg>
-            </span>
-            <div class="feature-copy">
-              <span class="feature-kicker">LIMITS</span>
-              <h3>套餐余量与重置时间</h3>
-              <p>5 小时与周额度使用横条显示，重置时间同步可见。</p>
-            </div>
-            <div class="quota-visual">
-              <div>
-                <span>本周额度 <strong>68%</strong></span>
-                <div class="quota-track"><i></i></div>
-                <small>6 天 12 小时后重置</small>
-              </div>
-              <div>
-                <span>5h Tokens <strong>42%</strong></span>
-                <div class="quota-track short"><i></i></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature-card heatmap-feature reveal">
-            <span class="feature-icon coral">
-              <svg><use href="#icon-grid"></use></svg>
-            </span>
-            <div class="feature-copy">
-              <span class="feature-kicker">ACTIVITY MAP</span>
-              <h3>调用热力图</h3>
-              <p>按月份与星期排列，快速识别高频调用日与用量异常。</p>
-            </div>
-            <div class="heatmap-chart">
-              <div class="heatmap-months" aria-hidden="true">
-                <span>8月</span><span>9月</span><span>10月</span><span>11月</span>
-              </div>
-              <div class="heatmap-body">
-                <div class="heatmap-weekdays" aria-hidden="true">
-                  <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
-                </div>
-                <div class="large-heatmap" data-heatmap></div>
-              </div>
-            </div>
-            <div class="heatmap-footer">
-              <span>最近 18 周</span>
-              <span>少 <i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i> 多</span>
-            </div>
-          </article>
-
-          <article class="feature-card gateway-feature reveal">
-            <span class="feature-icon violet">
-              <svg><use href="#icon-route"></use></svg>
-            </span>
-            <div class="feature-copy">
-              <span class="feature-kicker">LOCAL GATEWAY</span>
-              <h3>本地网关精确记录</h3>
-              <p>替换 Base URL 即可接入，Key 和调用内容不会写入日志。</p>
-            </div>
-            <div class="gateway-route" aria-label="客户端经本地网关请求 AI API">
-              <span>Client</span><i></i><strong>127.0.0.1</strong><i></i><span>API</span>
-            </div>
-            <code>http://127.0.0.1:47821</code>
-          </article>
-
-          <article class="feature-card widget-feature reveal">
-            <div class="feature-copy">
-              <span class="feature-kicker">ALWAYS WITHIN REACH</span>
-              <h3>置顶悬浮窗</h3>
-              <p>余额、今日 Tokens、请求数、实时曲线与计费价格一起进入轻量悬浮窗。</p>
-            </div>
-            <div class="bento-widget-preview" aria-label="Token Monitor 完整悬浮窗界面演示">
-              <div class="widget-head">
-                <span class="mini-logo" aria-hidden="true"><i></i><i></i><i></i></span>
-                <strong>Token Monitor</strong>
-                <div><span class="active">D</span><span>M</span></div>
-              </div>
-              <div class="widget-balance">
-                <span class="app-provider deepseek">D</span>
-                <div><small>DeepSeek 余额</small><strong>¥286.42</strong></div>
-                <div class="widget-spend"><small>今日消费</small><strong>¥12.68</strong></div>
-              </div>
-              <div class="widget-metrics">
-                <div><small>TOKENS</small><strong>2.46M</strong><span>今日</span></div>
-                <div><small>API 请求</small><strong>1,284</strong><span>今日调用</span></div>
-              </div>
-              <div class="widget-price"><span>每百万 Tokens</span><strong>¥2.0 · ¥8.0</strong><small>官方低峰价</small></div>
-              <div class="widget-chart">
-                <div><strong>实时 Tokens</strong><span>每 1 秒采样</span></div>
-                <svg viewBox="0 0 210 58" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="widget-area" d="M0 48 C12 39 21 42 31 31 S52 46 66 34 S91 11 105 24 S123 38 136 17 S160 30 174 19 S195 24 210 8 V58 H0Z"></path>
-                  <path class="widget-line" d="M0 48 C12 39 21 42 31 31 S52 46 66 34 S91 11 105 24 S123 38 136 17 S160 30 174 19 S195 24 210 8"></path>
-                </svg>
-              </div>
-              <div class="widget-footer"><span><i></i>网关在线 · 3 秒前更新</span><span>双击展开</span></div>
+            <div class="pet-stage" aria-label="Toki Flow 桌面宠物尼莫">
+              <span class="bubble b1"></span>
+              <span class="bubble b2"></span>
+              <span class="bubble b3"></span>
+              <span class="pet-symbol s1">✦</span>
+              <span class="pet-symbol s2">~</span>
+              <img src="./assets/toki-fish.png" alt="Toki Flow 桌面宠物尼莫">
+              <div class="pet-label">尼莫 · DeepSeek</div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section showcase-section" id="showcase">
-      <div class="container">
-        <div class="section-heading showcase-heading reveal">
-          <div>
-            <div class="eyebrow">DESIGNED FOR CLARITY</div>
-            <h2>信息很密，界面不必很吵。</h2>
-          </div>
-          <p>真实产品界面的结构预演。以下内容均为虚构演示数据，不读取任何账户。</p>
+    <section class="privacy">
+      <div class="section-wrap">
+        <div class="privacy-heading reveal">
+          <p class="eyebrow">Privacy by design</p>
+          <h2>数据，留在它该在的地方。</h2>
+          <p>从安装包开始，到每一次用量汇总，Toki Flow 都把“你的数据属于你”放在默认位置。</p>
         </div>
-
-        <div class="showcase-shell reveal">
-          <div class="showcase-toolbar">
-            <div class="showcase-label">
-              <span>真实产品界面结构</span>
-              <strong>主面板 · 悬浮窗 · 连接设置</strong>
-            </div>
-            <span class="demo-data-badge"><i></i> 演示数据</span>
-          </div>
-
-          <div class="showcase-panels">
-            <div class="showcase-panel dashboard-panel">
-              <div class="showcase-window-bar">
-                <span class="showcase-window-logo mini-logo"><i></i><i></i><i></i></span>
-                <span>Token Monitor</span>
-                <div><i></i><i></i><i></i></div>
-              </div>
-              <div class="showcase-dashboard">
-                <aside>
-                  <span class="showcase-sidebar-label">账户</span>
-                  <div class="showcase-sidebar-account active">
-                    <span class="app-provider deepseek">D</span>
-                    <span><strong>DeepSeek</strong><small>按量余额</small></span>
-                  </div>
-                  <div class="showcase-sidebar-account">
-                    <span class="app-provider minimax">M</span>
-                    <span><strong>MiniMax</strong><small>余额与套餐</small></span>
-                  </div>
-                  <span class="showcase-sidebar-label spaced">工作台</span>
-                  <div class="showcase-nav active">概览</div>
-                  <div class="showcase-nav">调用记录</div>
-                  <div class="showcase-nav">设置与连接</div>
-                  <div class="showcase-sidebar-footer">
-                    <svg><use href="#icon-shield"></use></svg>
-                    本地优先
-                  </div>
-                </aside>
-
-                <div class="showcase-main">
-                  <div class="showcase-page-title">
-                    <div>
-                      <small>DEEPSEEK · USAGE OVERVIEW</small>
-                      <h3>DeepSeek 用量</h3>
-                      <p>余额、消费和模型调用都在这里。</p>
-                    </div>
-                    <span>刚刚更新</span>
-                  </div>
-                  <div class="showcase-kpis">
-                    <article>
-                      <small>账户余额</small>
-                      <strong>¥286.42</strong>
-                      <span>官方余额</span>
-                    </article>
-                    <article>
-                      <small>消费金额</small>
-                      <strong>¥48.73</strong>
-                      <span>近 7 天</span>
-                    </article>
-                    <article>
-                      <small>API 请求</small>
-                      <strong>3,842</strong>
-                      <span>99.8% 成功</span>
-                    </article>
-                    <article>
-                      <small>Tokens</small>
-                      <strong>12.8M</strong>
-                      <span>输入 9.1M</span>
-                    </article>
-                  </div>
-                  <div class="showcase-analytics">
-                    <article class="showcase-chart-card">
-                      <div>
-                        <strong>消费走势</strong>
-                        <span>近 7 天</span>
-                      </div>
-                      <div class="showcase-bar-chart" role="img" aria-label="近七日消费柱状图">
-                        <i style="--bar: 45%"></i>
-                        <i style="--bar: 62%"></i>
-                        <i style="--bar: 52%"></i>
-                        <i style="--bar: 81%"></i>
-                        <i style="--bar: 68%"></i>
-                        <i style="--bar: 92%"></i>
-                        <i style="--bar: 76%"></i>
-                      </div>
-                      <div class="showcase-days"><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span><span>今天</span></div>
-                    </article>
-                    <article class="showcase-quota-card">
-                      <div><strong>套餐与重置</strong><span>MiniMax M Plan</span></div>
-                      <div class="showcase-quota-list">
-                        <div>
-                          <span>文本 · 5 小时</span>
-                          <div><i style="width: 42%"></i></div>
-                          <strong>42%</strong>
-                        </div>
-                        <div>
-                          <span>文本 · 本周</span>
-                          <div><i style="width: 68%"></i></div>
-                          <strong>68%</strong>
-                        </div>
-                        <div>
-                          <span>图片 · 本周</span>
-                          <div><i style="width: 76%"></i></div>
-                          <strong>76%</strong>
-                        </div>
-                        <div>
-                          <span>视频 · 本周</span>
-                          <div><i style="width: 31%"></i></div>
-                          <strong>31%</strong>
-                        </div>
-                      </div>
-                      <small>5 小时额度与周额度分别重置</small>
-                    </article>
-                  </div>
-                  <div class="showcase-table">
-                    <div class="showcase-table-head"><span>最近调用</span><span>模型</span><span>Tokens</span><span>状态</span></div>
-                    <div><span>10:24:16</span><span>deepseek-chat</span><span>18,420</span><strong>200</strong></div>
-                    <div><span>10:23:51</span><span>deepseek-reasoner</span><span>42,810</span><strong>200</strong></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="showcase-panel widget-panel">
-              <div class="widget-stage">
-                <div class="widget-stage-copy">
-                  <span class="feature-kicker">264 × 432</span>
-                  <h3>需要时永远在，不需要时不抢镜。</h3>
-                  <p>余额、今日 Tokens、请求数和实时曲线压缩进一张透明悬浮卡片。支持置顶、拖动与减少动态效果。</p>
-                  <ul class="check-list">
-                    <li><svg><use href="#icon-check"></use></svg>关闭主窗口后自动停靠</li>
-                    <li><svg><use href="#icon-check"></use></svg>拖动到桌面任意位置</li>
-                    <li><svg><use href="#icon-check"></use></svg>双击展开完整面板</li>
-                  </ul>
-                </div>
-                <div class="showcase-widget" aria-label="悬浮窗放大演示">
-                  <div class="widget-head">
-                    <span class="mini-logo" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <strong>Token Monitor</strong>
-                    <div><span class="active">D</span><span>M</span></div>
-                    <span class="widget-close">×</span>
-                  </div>
-                  <div class="widget-balance">
-                    <span class="app-provider deepseek">D</span>
-                    <div><small>DeepSeek 余额</small><strong>¥286.42</strong></div>
-                    <div class="widget-spend"><small>今日消费</small><strong>¥12.68</strong></div>
-                  </div>
-                  <div class="widget-metrics">
-                    <div><small>TOKENS</small><strong>2.46M</strong><span>今日</span></div>
-                    <div><small>API 请求</small><strong>1,284</strong><span>今日调用</span></div>
-                  </div>
-                  <div class="widget-price"><span>每百万 Tokens</span><strong>¥2.0 · ¥8.0</strong><small>官方低峰价</small></div>
-                  <div class="widget-chart large">
-                    <div><strong>实时 Tokens</strong><span>每 1 秒采样</span></div>
-                    <svg viewBox="0 0 210 75" preserveAspectRatio="none" aria-hidden="true">
-                      <path class="widget-area" d="M0 61 C17 45 26 57 42 40 S68 52 86 35 S113 14 132 28 S159 43 177 21 S198 30 210 9 V75 H0Z"></path>
-                      <path class="widget-line" d="M0 61 C17 45 26 57 42 40 S68 52 86 35 S113 14 132 28 S159 43 177 21 S198 30 210 9"></path>
-                    </svg>
-                    <span class="speed">2,846 <small>tok/s</small></span>
-                  </div>
-                  <div class="widget-breakdown"><span>输入 <b>1.82M</b></span><span>输出 <b>0.64M</b></span><span>缓存 <b>0.31M</b></span></div>
-                  <div class="widget-footer"><span><i></i>网关在线 · 3 秒前更新</span><span>双击展开</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="showcase-panel gateway-panel">
-              <div class="gateway-stage">
-                <div class="gateway-stage-copy">
-                  <span class="feature-kicker">LOCAL BY DEFAULT</span>
-                  <h3>只改一个地址，接入不改变原有调用习惯。</h3>
-                  <p>把客户端 Base URL 指向本地网关，API Key 保持原样。网关只监听 127.0.0.1，并记录请求状态与 Token 使用。</p>
-                  <div class="gateway-steps">
-                    <span><b>01</b> 安装 Token Monitor</span>
-                    <span><b>02</b> 复制本地地址</span>
-                    <span><b>03</b> 替换 Base URL</span>
-                  </div>
-                </div>
-                <div class="settings-card" aria-label="本地网关设置演示">
-                  <div class="settings-card-head">
-                    <div>
-                      <small>SETTINGS & CONNECTIONS</small>
-                      <strong>设置与连接</strong>
-                    </div>
-                    <span>×</span>
-                  </div>
-                  <div class="security-card">
-                    <span><svg><use href="#icon-shield"></use></svg></span>
-                    <div><strong>凭据由系统安全存储保护</strong><p>API Key 不会发送给任何第三方服务器。</p></div>
-                  </div>
-                  <div class="settings-section-title">
-                    <div><span class="status-orb"></span><strong>本地用量网关</strong></div>
-                    <span>在线</span>
-                  </div>
-                  <div class="settings-address">
-                    <span class="app-provider deepseek">D</span>
-                    <div><small>DeepSeek Base URL</small><code>http://127.0.0.1:47821/deepseek</code></div>
-                    <svg><use href="#icon-copy"></use></svg>
-                  </div>
-                  <div class="settings-address">
-                    <span class="app-provider minimax">M</span>
-                    <div><small>MiniMax Base URL</small><code>http://127.0.0.1:47821/minimax/v1</code></div>
-                    <svg><use href="#icon-copy"></use></svg>
-                  </div>
-                  <div class="settings-hint">
-                    <svg><use href="#icon-lock"></use></svg>
-                    <p>只监听本机地址，不会把 Key 写入日志。</p>
-                  </div>
-                  <div class="settings-toggle-row">
-                    <div><strong>关闭窗口时缩成悬浮窗</strong><small>停靠到桌面右上角，随时查看</small></div>
-                    <span class="toggle-on"><i></i></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section workflow-section">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <div class="eyebrow">UP AND RUNNING IN MINUTES</div>
-          <h2>三步开始自动记录</h2>
-          <p>不需要新账号，也不改变模型服务本身。</p>
-        </div>
-
-        <div class="workflow-grid reveal">
-          <article class="workflow-card">
-            <span class="step-number">01</span>
-            <span class="workflow-icon">
-              <svg><use href="#icon-windows"></use></svg>
-            </span>
-            <h3>安装并连接账户</h3>
-            <p>下载 Windows 安装包，添加 DeepSeek 或 MiniMax 凭据。</p>
-            <span class="workflow-note">API Key 经系统安全存储保存</span>
+        <div class="privacy-grid reveal">
+          <article>
+            <span>01</span>
+            <h3>安装包干净</h3>
+            <p>不包含开发者或任何用户的账号、密码、API Key、Cookie 与历史用量。</p>
           </article>
-          <span class="workflow-connector" aria-hidden="true"><i></i></span>
-          <article class="workflow-card">
-            <span class="step-number">02</span>
-            <span class="workflow-icon teal">
-              <svg><use href="#icon-route"></use></svg>
-            </span>
-            <h3>配置本地网关地址</h3>
-            <p>在现有客户端中替换 Base URL，保留原来的 API Key 与模型名。</p>
-            <code>127.0.0.1:47821</code>
+          <article>
+            <span>02</span>
+            <h3>密钥由系统保护</h3>
+            <p>API Key 使用 Windows DPAPI 或 macOS 钥匙串保存，不写入日志。</p>
           </article>
-          <span class="workflow-connector" aria-hidden="true"><i></i></span>
-          <article class="workflow-card">
-            <span class="step-number">03</span>
-            <span class="workflow-icon coral">
-              <svg><use href="#icon-chart"></use></svg>
-            </span>
-            <h3>开始自动记录</h3>
-            <p>余额、消费、Tokens 和请求趋势会在主面板持续更新。</p>
-            <span class="workflow-note"><i></i> 数据留在本机</span>
+          <article>
+            <span>03</span>
+            <h3>本机会话与本机统计</h3>
+            <p>Agent 日志扫描、token 拆分和项目归并在你的电脑上完成。</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>不上传调用内容</h3>
+            <p>Toki Flow 不上传你的提示词或模型回复；需要联网的模型榜单只获取公开数据。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section privacy-section">
-      <div class="container">
-        <div class="privacy-card reveal">
-          <div class="privacy-copy">
-            <div class="eyebrow light">PRIVACY BY DESIGN</div>
-            <h2>用量可以看见，<br>调用内容不必交出。</h2>
-            <p>Token Monitor 的核心计算、账户连接和用量记录都在你的电脑上完成。没有云端账户体系，也没有隐藏的数据上传通道。</p>
-            <a class="text-link light-link" href="#faq">
-              查看隐私说明
-              <svg><use href="#icon-arrow-right"></use></svg>
-            </a>
-          </div>
-
-          <div class="privacy-points">
-            <article>
-              <span><svg><use href="#icon-lock"></use></svg></span>
-              <div>
-                <h3>API Key 系统级加密</h3>
-                <p>Windows 使用 DPAPI，macOS 使用钥匙串，密钥不会发送给第三方。</p>
-              </div>
-              <span class="privacy-check"><svg><use href="#icon-check"></use></svg></span>
-            </article>
-            <article>
-              <span><svg><use href="#icon-grid"></use></svg></span>
-              <div>
-                <h3>会话与记录只在本机</h3>
-                <p>登录会话、余额变化和 API 调用记录仅保存在本地数据目录。</p>
-              </div>
-              <span class="privacy-check"><svg><use href="#icon-check"></use></svg></span>
-            </article>
-            <article>
-              <span><svg><use href="#icon-shield"></use></svg></span>
-              <div>
-                <h3>不上传调用内容</h3>
-                <p>网关记录请求元数据与 Token 使用，不保存或上传模型输入输出。</p>
-              </div>
-              <span class="privacy-check"><svg><use href="#icon-check"></use></svg></span>
-            </article>
-          </div>
-        </div>
+    <section class="download" id="download">
+      <div class="section-wrap download-inner reveal">
+        <img class="download-icon" src="./assets/toki-flow-icon.png" width="88" height="88" alt="">
+        <p class="eyebrow">Toki Flow for Windows</p>
+        <h2>让 AI 用量，<br>从今天开始清楚。</h2>
+        <p class="download-lead">干净安装，不附带任何账户、密码或密钥。连接与历史数据由你首次启动后自行添加。</p>
+        <a class="button button-dark button-large" href="#download" data-download-primary>
+          下载 Windows 版
+          <span aria-hidden="true">↘</span>
+        </a>
+        <p class="download-meta">
+          Windows 10/11 x64 · v<span data-release-version>1.6.33</span> · <span data-release-size>114 MB</span> · <span data-release-date>2026年12月15日</span>
+        </p>
+        <dl class="download-specs">
+          <div><dt>安装包</dt><dd data-release-filename>Toki-Flow-1.6.33-win-x64.exe</dd></div>
+          <div><dt>下载来源</dt><dd>GitHub Releases</dd></div>
+          <div><dt>SHA-256</dt><dd><code data-release-sha>343A48EA7C90434522D972EE22795C8BE4AA030E167FF3014A8718380AD0BC7E</code></dd></div>
+        </dl>
+        <button class="copy-sha" id="copy-sha" type="button">复制 SHA-256</button>
+        <p class="release-note" id="release-note">安装包仅包含 Toki Flow 程序文件，不包含任何账户配置或用量数据。</p>
       </div>
     </section>
 
-    <section class="section download-section" id="download">
-      <div class="container">
-        <div class="download-card reveal">
-          <div class="download-copy">
-            <span class="download-overline">AVAILABLE FOR WINDOWS &amp; MACOS</span>
-            <h2>把用量看清楚，<br>从今天开始。</h2>
-            <p>免费下载 Token Monitor，支持 Windows 与 macOS Intel，连接第一个账户只需一分钟。</p>
-
-            <div class="download-actions">
-              <a
-                class="button button-primary button-download"
-                href="#download"
-                data-download-primary
-                aria-describedby="download-status"
-              >
-                <svg class="windows-icon"><use href="#icon-windows"></use></svg>
-                <span>
-                  <small>Download for Windows</small>
-                  <strong>Windows 10/11 x64</strong>
-                </span>
-                <svg class="button-arrow"><use href="#icon-download"></use></svg>
-              </a>
-              <a
-                class="button button-secondary button-download button-download-mac"
-                href="#download"
-                data-download-mac
-              >
-                <svg class="mac-icon"><use href="#icon-macos"></use></svg>
-                <span>
-                  <small>Download for macOS</small>
-                  <strong>macOS 11+ Intel x64</strong>
-                </span>
-                <svg class="button-arrow"><use href="#icon-download"></use></svg>
-              </a>
-              <p id="download-status">
-                本地优先 · <span data-release-size>107.8 MB</span> · v<span data-release-version>1.6.0</span>
-              </p>
-            </div>
-
-            <div class="download-privacy">
-              <svg><use href="#icon-lock"></use></svg>
-              <span><strong>无需注册账户</strong>，安装包由官方 GitHub Releases 提供。</span>
-            </div>
-          </div>
-
-          <div class="release-panel">
-            <div class="release-panel-head">
-              <span class="app-mark-image"><img src="./assets/token-monitor-mark.svg" alt="" width="32" height="32"></span>
-              <div><strong>Token Monitor Desktop</strong><small>Windows / macOS Intel</small></div>
-              <span class="release-live"><i></i> Latest</span>
-            </div>
-            <dl class="release-details">
-              <div><dt>版本</dt><dd>v<span data-release-version>1.6.0</span></dd></div>
-              <div><dt>系统</dt><dd>Windows 10/11 · macOS 11+ Intel</dd></div>
-              <div><dt>文件大小</dt><dd data-release-size>107.8 MB</dd></div>
-              <div><dt>发布日期</dt><dd data-release-date>2026年11月30日</dd></div>
-            </dl>
-            <div class="checksum">
-              <div><span>SHA-256</span><span data-release-filename>Token-Monitor-1.6.0-win-x64.exe</span></div>
-              <code data-release-sha>1B0066A9F05AFBFF0DEF58A988D1FB1AC8D961CE2C116796570C58C8AD53C31E</code>
-              <button type="button" id="copy-sha" aria-label="复制 SHA-256">
-                <svg><use href="#icon-copy"></use></svg>
-                复制
-              </button>
-            </div>
-            <p class="release-note" id="release-note">
-              发布下载地址尚未绑定。当前版本信息来自本地安装包，不会调用真实账户。
-            </p>
-          </div>
-        </div>
-
-        <div class="install-steps reveal">
-          <article><span>1</span><div><strong>下载并运行安装包</strong><p>Windows SmartScreen 可能会提示“更多信息”，确认来源后继续。</p></div></article>
-          <article><span>2</span><div><strong>添加账户凭据</strong><p>在设置中添加 API Key，或登录官方网页账号同步用量。</p></div></article>
-          <article><span>3</span><div><strong>覆盖安装即可更新</strong><p>新版本会保留本机账户与用量记录，无需重新配置。</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq-section" id="faq">
-      <div class="container faq-layout">
+    <section class="faq" id="faq">
+      <div class="section-wrap faq-inner">
         <div class="faq-heading reveal">
-          <div class="eyebrow">QUESTIONS & ANSWERS</div>
-          <h2>常见问题</h2>
-          <p>关于数据、网关和更新的几个关键问题。</p>
-          <a class="text-link" href="#download">
-            还有疑问？查看安装说明
-            <svg><use href="#icon-arrow-right"></use></svg>
-          </a>
+          <p class="eyebrow">Questions</p>
+          <h2>还有几个小问题。</h2>
         </div>
-
-        <div class="faq-list reveal">
+        <div class="faq-list reveal reveal-delay">
           <details open>
-            <summary>
-              <span>Token Monitor 会上传我的数据吗？</span>
-              <svg><use href="#icon-chevron"></use></svg>
-            </summary>
-            <p>不会上传模型调用内容。API Key 经系统安全存储加密；账户登录会话、余额点和调用记录保存在本机数据目录。Token Monitor 没有收集调用内容的云端服务。</p>
+            <summary>安装包里会带有我的账号和密码吗？<span>+</span></summary>
+            <p>不会。安装包不包含任何账号、密码、API Key、Cookie、Token 或历史用量。所有连接信息都由你在本机安装后自行填写；API Key 使用系统安全存储保护。</p>
           </details>
           <details>
-            <summary>
-              <span>支持哪些平台和模型？</span>
-              <svg><use href="#icon-chevron"></use></svg>
-            </summary>
-            <p>Token Monitor 统一监控 DeepSeek、MiniMax 多平台，并展示各平台下的不同模型。主面板可以查看余额、消费、Tokens、API 请求、套餐余量与模型分布。</p>
+            <summary>Toki Flow 支持哪些模型平台？<span>+</span></summary>
+            <p>内置支持 DeepSeek、MiniMax、OpenAI、Claude、Gemini、Grok、Qwen、Kimi、Mistral、Perplexity 和 Ollama。DeepSeek 与 MiniMax 提供更完整的官方账单与套餐数据，其余平台主要通过本地调用记录统计。</p>
           </details>
           <details>
-            <summary>
-              <span>官网同步和本地统计有什么区别？</span>
-              <svg><use href="#icon-chevron"></use></svg>
-            </summary>
-            <p>官网同步直接读取 DeepSeek、MiniMax 官方网页中的账户账单、订阅套餐和模型价格，更贴近平台最终计费口径；本地统计只记录经过本地网关的请求，拥有更细的逐次调用信息。两者口径不同，应用会并列展示。</p>
+            <summary>AI Agents 和 Projects 的数据从哪里来？<span>+</span></summary>
+            <p>Toki Flow 在本机读取 Codex、Claude Code 与 WorkBuddy 的会话日志，提取其中的完整 Usage，再按 Agent 和项目归并。原始扫描过程不会把日志上传到 Toki Flow 服务器。</p>
           </details>
           <details>
-            <summary>
-              <span>如何统计 API 请求？</span>
-              <svg><use href="#icon-chevron"></use></svg>
-            </summary>
-            <p>把客户端 Base URL 指向 Token Monitor 的本地网关后，经过网关的请求会记录状态、模型、耗时与 Token 使用。未经过网关的调用只能依赖官方账单同步，无法获得同样精确的本地请求明细。</p>
+            <summary>Ranks 页面是什么？<span>+</span></summary>
+            <p>Ranks 使用 BenchLeader 的公开模型数据，提供综合能力、编程、性价比、智能体、国产模型和最新模型等维度，帮助你比较模型质量和成本。</p>
           </details>
           <details>
-            <summary>
-              <span>为什么需要本地网关？</span>
-              <svg><use href="#icon-chevron"></use></svg>
-            </summary>
-            <p>官方控制台通常不提供逐次请求的完整本地视图。本地网关通过 <code>127.0.0.1</code> 转发请求，补充请求数量、模型和 Token 明细，同时不改变原有 API Key 的使用方式。</p>
-          </details>
-          <details>
-            <summary>
-              <span>如何更新，覆盖安装会丢失数据吗？</span>
-              <svg><use href="#icon-chevron"></use></svg>
-            </summary>
-            <p>下载新版本安装包并覆盖安装即可。账户配置与历史用量保存在独立的数据目录中，正常升级不会清除这些记录。重要数据仍建议定期备份本机数据目录。</p>
+            <summary>如何安装更新，会丢失本机数据吗？<span>+</span></summary>
+            <p>下载新版 Windows 安装包并覆盖安装即可。账号配置与历史用量保存在独立的本机数据目录，正常升级不会清除这些记录。</p>
           </details>
         </div>
       </div>
@@ -1305,46 +341,26 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-main">
-      <div class="footer-brand">
-        <a class="brand" href="#top">
-          <img class="brand-mark" src="./assets/token-monitor-mark.svg" alt="" width="34" height="34">
-          <span>Token Monitor</span>
-        </a>
-        <p>把 AI 用量看清楚，让数据留在自己的电脑里。</p>
+    <div class="section-wrap footer-inner">
+      <div>
+        <a class="brand" href="#top"><img src="./assets/toki-flow-icon.png" width="34" height="34" alt=""><span>Toki Flow</span></a>
+        <p>看清每一枚 Token。</p>
       </div>
-
       <div class="footer-links">
-        <div>
-          <strong>产品</strong>
-          <a href="#features">功能</a>
-          <a href="#data-source">数据来源</a>
-          <a href="#showcase">界面</a>
-          <a href="#download">下载</a>
-        </div>
-        <div>
-          <strong>支持</strong>
-          <a href="#faq">常见问题</a>
-          <a href="#" data-unconfigured-link="反馈地址">反馈</a>
-          <a href="#" data-unconfigured-link="GitHub 仓库" data-repository-link>GitHub</a>
-        </div>
-        <div>
-          <strong>版本</strong>
-          <span>v<span data-release-version>1.6.0</span></span>
-          <span>Windows 10/11 x64</span>
-          <a href="#privacy-note">隐私说明</a>
-        </div>
+        <a href="#models">Models</a>
+        <a href="#agents">Agents</a>
+        <a href="#projects">Projects</a>
+        <a href="#download">下载</a>
+        <a href="#faq">常见问题</a>
+        <a href="#" data-repository-link>GitHub</a>
       </div>
     </div>
-
-    <div class="container footer-bottom" id="privacy-note">
-      <span>© 2026 Token Monitor. All rights reserved.</span>
-      <span><i></i> Local-first by design</span>
+    <div class="section-wrap footer-bottom">
+      <span>© 2026 Toki Flow</span>
+      <span>本地优先 · 克制设计 · 清晰可见</span>
     </div>
   </footer>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script src="./release.js"></script>
   <script src="./script.js"></script>
 </body>

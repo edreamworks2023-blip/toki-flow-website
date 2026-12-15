@@ -1,4 +1,4 @@
-# Token Monitor Website
+# Toki Flow Website
 
 这是一个独立的静态官网目录，使用原生 HTML、CSS 和 JavaScript，不依赖前端框架或构建步骤。
 
@@ -31,4 +31,6 @@ python -m http.server 4173 --directory site
 
 ## 当前演示素材
 
-首页中的应用主面板、悬浮窗、热力图和连接设置均由 HTML/CSS 绘制，使用固定虚构数据，不读取 Token Monitor 的本地账户或当前 Electron 用户数据。
+首页与各页面展示的 Models、AI Agents、Projects 和悬浮窗画面均由当前 Electron 应用实际捕获，使用隔离的虚构数据，不读取 Toki Flow 的本地账户或当前用户数据。
+
+PNG 源文件保留在 `assets/` 中，网页优先加载对应的 WebP 文件。Windows 发布包不包含账号、密码、API Key、Cookie 或历史用量。

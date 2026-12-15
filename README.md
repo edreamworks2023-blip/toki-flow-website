@@ -1,18 +1,16 @@
-# Token Monitor
+# Toki Flow
 
-Token Monitor is a local-first usage dashboard for DeepSeek, MiniMax, and additional AI models.
+A local-first AI usage workspace for models, AI agents, projects, model rankings, and desktop pets.
 
-> Keep an eye on your tokens.
+> 把 AI 用量，看清楚。
 
 ## Website
 
 The production website is a framework-free static application in `site/`.
 
-- Public website: https://token-monitor-2cs.pages.dev/
-- Private analytics: https://token-monitor-2cs.pages.dev/admin/
-- Public downloads: https://github.com/edreamworks2023-blip/token-monitor-releases/releases/tag/v1.6.0
-- Windows release: https://github.com/edreamworks2023-blip/token-monitor-releases/releases/download/v1.6.0/Token-Monitor-1.6.0-win-x64.exe
-- macOS Intel release: https://github.com/edreamworks2023-blip/token-monitor-releases/releases/download/v1.6.0/Token-Lens-1.6.0-mac-x64.dmg
+- Public website: https://toki-flow.pages.dev/
+- Private analytics: https://toki-flow.pages.dev/admin/
+- Windows release: https://github.com/edreamworks2023-blip/toki-flow-website/releases/tag/v1.6.33
 
 ```powershell
 python -m http.server 4173 --directory site
@@ -22,7 +20,7 @@ Open `http://127.0.0.1:4173/`.
 
 ## Release configuration
 
-Edit `site/release.js` after publishing new Windows or macOS installers to the public release repository.
+Edit `site/release.js` after publishing a new Windows installer to GitHub Releases.
 
 See `site/README.md` for deployment configuration details.
 
@@ -31,5 +29,5 @@ See `site/README.md` for deployment configuration details.
 The site runs on Cloudflare Pages and uses Pages Functions with D1 for first-party analytics.
 
 ```powershell
-npx wrangler pages deploy site --project-name token-monitor --branch main
+npx wrangler pages deploy site --project-name toki-flow --branch main
 ```

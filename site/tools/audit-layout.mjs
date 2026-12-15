@@ -3,19 +3,15 @@ const targetUrl = "http://127.0.0.1:4173/";
 const viewports = [
   { name: "desktop", width: 1440, height: 1000, mobile: false },
   { name: "laptop", width: 1180, height: 900, mobile: false },
-  { name: "tablet", width: 820, height: 1080, mobile: true },
+  { name: "tablet", width: 821, height: 1080, mobile: true },
   { name: "mobile", width: 390, height: 844, mobile: true },
 ];
 
-const targetResponse = await fetch(
-  `${cdpBase}/json/new?${encodeURIComponent(targetUrl)}`,
-  { method: "PUT" },
-);
-if (!targetResponse.ok) {
-  throw new Error(`Could not create browser target: ${targetResponse.status}`);
-}
-
-const target = await targetResponse.json();
+const response = await fetch(`${cdpBase}/json/new?${encodeURIComponent(targetUrl)}`, {
+  method: "PUT",
+});
+if (!response.ok) throw new Error(`Could not create browser target: ${response.status}`);
+const target = await response.json();
 const socket = new WebSocket(target.webSocketDebuggerUrl);
 const pending = new Map();
 const events = new Map();
@@ -61,7 +57,6 @@ await new Promise((resolve, reject) => {
 
 await send("Page.enable");
 await send("Runtime.enable");
-await send("Log.enable");
 
 const evaluate = async (expression) => {
   const result = await send("Runtime.evaluate", {
@@ -76,7 +71,6 @@ const evaluate = async (expression) => {
 };
 
 const results = [];
-
 for (const viewport of viewports) {
   await send("Emulation.setDeviceMetricsOverride", {
     width: viewport.width,
@@ -84,22 +78,28 @@ for (const viewport of viewports) {
     deviceScaleFactor: 1,
     mobile: viewport.mobile,
   });
-
   const loaded = waitFor("Page.loadEventFired");
   await send("Page.navigate", { url: targetUrl });
   await loaded;
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise((resolve) => setTimeout(resolve, 550));
+  await evaluate(`
+    (async () => {
+      window.scrollTo(0, document.body.scrollHeight);
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      window.scrollTo(0, 0);
+    })()
+  `);
+  await new Promise((resolve) => setTimeout(resolve, 250));
 
   const metrics = await evaluate(`
     (() => {
       const width = window.innerWidth;
-      const ignored = (element) =>
-        element.closest('[aria-hidden="true"]') ||
-        ['SCRIPT', 'STYLE', 'LINK', 'META'].includes(element.tagName);
+      const ignored = (element) => element.closest('[aria-hidden="true"]');
       const overflow = [...document.body.querySelectorAll('*')]
         .filter((element) => {
+          if (ignored(element)) return false;
           const style = getComputedStyle(element);
-          if (style.display === 'none' || style.visibility === 'hidden' || ignored(element)) return false;
+          if (style.display === 'none' || style.visibility === 'hidden') return false;
           const rect = element.getBoundingClientRect();
           return rect.width > 1 && (rect.right > width + 1.5 || rect.left < -1.5);
         })
@@ -108,58 +108,46 @@ for (const viewport of viewports) {
           const rect = element.getBoundingClientRect();
           return {
             tag: element.tagName.toLowerCase(),
-            className: String(element.className || '').slice(0, 90),
+            className: String(element.className || '').slice(0, 80),
             left: Math.round(rect.left * 10) / 10,
-            right: Math.round(rect.right * 10) / 10,
-            width: Math.round(rect.width * 10) / 10
+            right: Math.round(rect.right * 10) / 10
           };
         });
-
+      const toggle = document.querySelector('#nav-toggle');
+      const toggleVisible = getComputedStyle(toggle).display !== 'none';
+      if (toggleVisible) toggle.click();
+      const faqDetails = document.querySelector('.faq-list details');
+      const faqToggleWorks = (() => {
+        const before = faqDetails.open;
+        faqDetails.querySelector('summary').click();
+        return faqDetails.open !== before;
+      })();
       return {
         viewport: width,
         documentScrollWidth: document.documentElement.scrollWidth,
         bodyScrollWidth: document.body.scrollWidth,
         documentHeight: document.documentElement.scrollHeight,
         overflow,
-        missingImages: [...document.images].filter((image) => !image.complete || !image.naturalWidth).map((image) => image.src),
-        downloadHref: document.querySelector('[data-download]')?.getAttribute('href'),
+        missingImages: [...document.images]
+          .filter((image) => !image.complete || !image.naturalWidth)
+          .map((image) => image.currentSrc || image.src),
+        brand: document.querySelector('.brand span')?.textContent.trim(),
+        title: document.title,
         releaseVersion: document.querySelector('[data-release-version]')?.textContent,
-        faqCount: document.querySelectorAll('.faq-list details').length,
-        sections: document.querySelectorAll('main > section').length
+        downloadHref: document.querySelector('[data-download]')?.getAttribute('href'),
+        screenshots: [...document.querySelectorAll('.hero-window img, .hero-widget img, .split-shot img')]
+          .map((image) => ({
+            source: image.currentSrc,
+            width: image.naturalWidth,
+            height: image.naturalHeight
+          })),
+        navToggleVisible: toggleVisible,
+        navOpen: document.documentElement.classList.contains('nav-open'),
+        faqToggleWorks
       };
     })()
   `);
-
-  const interactions = await evaluate(`
-    (() => {
-      const navToggle = document.querySelector('#nav-toggle');
-      if (getComputedStyle(navToggle).display !== 'none') navToggle.click();
-      const navOpen = document.documentElement.classList.contains('nav-open');
-      return {
-        allShowcasePanelsVisible: [...document.querySelectorAll('.showcase-panel')]
-          .every((panel) => getComputedStyle(panel).display !== 'none'),
-        showcaseTabButtonCount: document.querySelectorAll('[data-showcase-tab]').length,
-        heatmapCellCounts: [...document.querySelectorAll('[data-heatmap]')]
-          .map((container) => container.childElementCount),
-        brand: document.querySelector('.brand span:last-child')?.textContent.trim(),
-        tagline: document.querySelector('.hero-copy .eyebrow')?.textContent.trim(),
-        motion: {
-          productShot: getComputedStyle(document.querySelector('.product-shot-main')).animationName,
-          productWidget: getComputedStyle(document.querySelector('.product-shot-widget')).animationName,
-          liveBadge: getComputedStyle(document.querySelector('.live-ring')).animationName
-        },
-        heroScreenshots: [...document.querySelectorAll('.product-shot-stack img')].map((image) => ({
-          src: image.currentSrc,
-          width: image.naturalWidth,
-          height: image.naturalHeight
-        })),
-        navToggleVisible: getComputedStyle(navToggle).display !== 'none',
-        navOpen
-      };
-    })()
-  `);
-
-  results.push({ name: viewport.name, ...metrics, interactions });
+  results.push({ name: viewport.name, ...metrics });
 }
 
 console.log(JSON.stringify(results, null, 2));
